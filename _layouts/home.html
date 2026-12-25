@@ -7,7 +7,7 @@ layout: default
     <div class="hero__text">
       <p class="hero__kicker">{{ site.tagline }}</p>
       <h1 id="hero-title" class="hero__title">{{ site.title | downcase | escape | replace: "0", '<span class="zero">0</span>' }}</h1>
-      <p class="hero__lede">Writeups from the hunt: how each bug was tracked down, the dead ends on the way, and the exploit that finished it.</p>
+      <p class="hero__lede">A security research blog: web vulnerabilities, CTF writeups and the exploits behind them.</p>
       <ul class="hero__record" aria-label="Highlights">
         {%- for item in site.data.record.highlights %}
         <li><strong>{{ item.value }}</strong> <span>{{ item.label }}</span></li>

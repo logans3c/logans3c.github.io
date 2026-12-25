@@ -40,13 +40,15 @@
     text-transform: uppercase;
   }
 
-  ul,
-  ol {
+  // Only plain lists written in markdown. Lists with a class (topic cards,
+  // tags, post lists) style themselves.
+  ul:not([class]),
+  ol:not([class]) {
     padding-left: 1.4em;
-  }
 
-  li + li {
-    margin-top: var(--s-2);
+    > li + li {
+      margin-top: var(--s-2);
+    }
   }
 
   li > ul,
@@ -84,8 +86,18 @@
     border-radius: var(--radius);
   }
 
-  p > img:only-child {
+  p > img:only-child,
+  .shot img {
     margin-inline: auto;
+  }
+
+  .shot figcaption {
+    max-width: 60ch;
+    margin: var(--s-2) auto 0;
+    color: var(--c-ash);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
   }
 
   figure {

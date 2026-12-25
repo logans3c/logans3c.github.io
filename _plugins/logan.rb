@@ -130,15 +130,30 @@ module Logan
 
   module HtmlTweaks
     IMG = /<img\b([^>]*?)\s*\/?>/m.freeze
+    LONE_IMG = %r{<p>\s*(<img\b[^>]*>)\s*</p>}m.freeze
 
     module_function
 
     def apply(html, site)
       html = html.gsub(IMG) { image(Regexp.last_match(1), site) }
+      html = html.gsub(LONE_IMG) { figure(Regexp.last_match(1)) }
       # Wide code can scroll sideways, so keyboard users must be able to focus it.
       html = html.gsub(/<pre\b(?![^>]*tabindex)/, '<pre tabindex="0"')
       html.gsub(/<table\b/, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table')
           .gsub("</table>", "</table></div>")
+    end
+
+    # An image alone in a paragraph becomes a figure, and its alt text is shown
+    # as the caption when it is a real description (at least three words, not a
+    # file name). Screen readers already read the alt text, so the visible
+    # caption is hidden from them to avoid reading it twice.
+    def figure(img)
+      alt = img[/\balt="([^"]*)"/, 1].to_s
+      plain = CGI.unescapeHTML(alt).strip
+      caption = plain.split.size >= 3 && plain !~ /\.(png|jpe?g|gif|webp|svg)\z/i
+      return %(<figure class="shot">#{img}</figure>) unless caption
+
+      %(<figure class="shot">#{img}<figcaption aria-hidden="true">#{alt}</figcaption></figure>)
     end
 
     def image(attrs, site)
