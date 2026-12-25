@@ -298,7 +298,8 @@ Then get the file content:
 ![Burp Suite: a GET request to "/file/4" returns server code that contains the admin password](</assets/img/blog/blackhat/watermelone/READ.webp>)
 
 WE GET THE ADMIN PASSWORD, LETS LOGIN AS ADMIN AND GET THE FLAG
-![Burp Suite: a GET request to "/admin" with the admin session returns the BHFlagY flag](</assets/img/blog/blackhat/watermelone/FLAG.webp>)
+> [!flag]- The Watermelon flag
+> ![Burp Suite: a GET request to "/admin" with the admin session returns the BHFlagY flag](</assets/img/blog/blackhat/watermelone/FLAG.webp>)
 
 
 
@@ -1169,7 +1170,8 @@ else:
 
 #### flag:
 
-![webhook.site receiving a POST request whose body is the BHFlagY flag](</assets/img/blog/blackhat/fds/flag.webp>)
+> [!flag]- The Fastest Delivery Service flag
+> ![webhook.site receiving a POST request whose body is the BHFlagY flag](</assets/img/blog/blackhat/fds/flag.webp>)
 
 
 

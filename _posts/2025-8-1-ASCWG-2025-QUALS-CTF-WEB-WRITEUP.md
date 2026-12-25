@@ -6,6 +6,14 @@ image:
 date:   2025-08-06 04:17:11 +0300
 categories: [Web, CTFs]
 tags: [JWT, Insecure Deserialization, Race Condition, SQL Injection]
+case:
+  event: ASCWG 2025 Qualifiers
+  team: 4ay 5amseena
+  rank: 4
+  teams: 434
+  solved: 5
+  total: 7
+  first_bloods: 2
 ---
 
 # Arab Security Conference Quals CTF Writeup - Team 4ay 5amseena
@@ -21,7 +29,8 @@ Quick heads up: this writeup might be a bit rough around the edges with missing 
 
 ## Redirect Havoc
 
-> **WE GOT FIRST BLOOD ON THIS ONE **
+> [!blood] First blood
+> We got first blood on this one.
 
 ![The Redirect Havoc challenge card: Web, 1000 points, 1 submit](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 212352 1.webp>)
 
@@ -647,7 +656,8 @@ this MF wrote a pretty tool.
 
 
 
-> **We got first blood on this one too!**
+> [!blood] First blood
+> We got first blood on this one too!
 ### The Challenge
 Simple whitebox web app: upload a report, preview it. They gave us the source code and php.ini.
 
