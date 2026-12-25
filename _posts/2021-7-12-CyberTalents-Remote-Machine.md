@@ -7,22 +7,22 @@ categories: [Windows, Labs]
 tags: [Remote Code Execution]
 ---
 ### Hi there! today we well pwn “remote” machine on CyberTalents :  
-![whois](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/whois%234.png)  
+![whois](/media/remot_cybertalents/whois%234.png)  
   
 > In the beginning, I want to inform you that you can pwn this machine in a very simple way using Metasploit but in this writeup, we will use a more difficult way to pwn it.  
   
 Now Let's Start ..  
   
 **Enumeration** :  
-![nmpa_scan](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/nmap%20scan.png)  
+![nmpa_scan](/media/remot_cybertalents/nmap%20scan.png)  
   
  The scan told us there is http service at port 1337, let's take a look  
-![the site](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/website%20photo.png)  
+![the site](/media/remot_cybertalents/website%20photo.png)  
   
 As we saw in the scan and on the site, the site is running on a HttpFileServer 2.3  
   
 so let's search for exploit :  
-![searchsploit](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/searchsploit.png)  
+![searchsploit](/media/remot_cybertalents/searchsploit.png)  
   
  
 #### Let's first know simply what is the affected part and how it can be exploited :   
@@ -58,7 +58,7 @@ gedit 39161.py
     We need to add some modification to ngrok to make it running multiple simultaneous tunnels, one for HTTP and one for TCP
     To see how we can do this: https://stackoverflow.com/questions/25522360/ngrok-configure-multiple-port-in-same-domain
    
-   - This is my config ![ngrok_config](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/ngrok_config.png)
+   - This is my config ![ngrok_config](/media/remot_cybertalents/ngrok_config.png)
 
 #### Second, we create a web server and upload the netcat on it
 - We will use ```python -m SimpleHTTPServer {port-num}```
@@ -78,15 +78,15 @@ gedit 39161.py
 #### Third , we need to change the local_port variable to the port of the TCP link that ngrok gave us.
 
 #### Final look 
-![script_image](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/script_image.png)
+![script_image](/media/remot_cybertalents/script_image.png)
 
 
 #### Exploit 
-![get_shell](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/get_shell.png)
+![get_shell](/media/remot_cybertalents/get_shell.png)
 It works ! And we get reverse shell
 
 #### Post Exploitation
-![postexp#1](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/postexp%231.png)
+![postexp#1](/media/remot_cybertalents/postexp%231.png)
 
 I tried to put the flag as written but it was wrong  
 I searched for about 10 minutes until I found a folder called mRemoteNG In C:\Program Files (x86)  
@@ -105,19 +105,19 @@ At the wmic:root\cli> prompt, type the following command:
 
 After a few moments, a list will be displayed in the command prompt detailing the programs installed on the target computer.
 ##### My operation 
-![version](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/version.png)
+![version](/media/remot_cybertalents/version.png)
 
 #### Now let's search for an Exploit  
 
 I found this awesome blog [https://ethicalhackingguru.com/how-to-exploit-remote-connection-managers/](https://ethicalhackingguru.com/how-to-exploit-remote-connection-managers/)  
 
 I did what the blog said in my terminal :  
-![password](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/password.png)  
+![password](/media/remot_cybertalents/password.png)  
 
 let's decrypt the password using this github script  
 [https://github.com/haseebT/mRemoteNG-Decrypt](https://github.com/haseebT/mRemoteNG-Decrypt)  
 
-![decrypt](https://raw.githubusercontent.com/logans3c/logans3c.github.io/master/media/remot_cybertalents/decrypt.png)
+![decrypt](/media/remot_cybertalents/decrypt.png)
 
 
 #### I hope this writeup was useful

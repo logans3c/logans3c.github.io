@@ -199,7 +199,7 @@ In this article I tried to make a write-up for the "introductory networking" roo
     
     • Answer :
 
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/ping%231.png)
+![image](/media/ping%231.png)
 
     #3《What switch lets you change the interval of sent ping requests?》
     
@@ -260,13 +260,13 @@ In this article I tried to make a write-up for the "introductory networking" roo
     
     • Answer : 
 
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/whois%231.png)
+![image](/media/whois%231.png)
 
     #2《When was the facebook.com domain first registered? 》
     
     • Answer : 
 
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/whois%232.png)
+![image](/media/whois%232.png)
 
     #4《Perform a whois search on microsoft.com 》
     
@@ -276,7 +276,7 @@ In this article I tried to make a write-up for the "introductory networking" roo
     
      • Answer :
      
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/whois%233.png)
+![image](/media/whois%233.png)
 
     
 
@@ -284,13 +284,13 @@ In this article I tried to make a write-up for the "introductory networking" roo
     
     • Answer :
     
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/whois%234.png)
+![image](/media/whois%234.png)
 
     #7《What is the registered Tech Email for microsoft.com? 》
     
     Answer :
 
-![image](https://raw.githubusercontent.com/0xM00D/0xm00d.github.io/master/media/whois%235.png)
+![image](/media/whois%235.png)
 
 ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 
