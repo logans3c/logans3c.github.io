@@ -1,0 +1,76 @@
+name: "Quality checks"
+
+# Runs on every push and pull request, on every branch. It never deploys; the
+# "Build and Deploy" workflow publishes main. A red check here means something
+# got slower, less readable or broken.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the last-modified dates come from git history
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4
+          bundler-cache: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install check tools
+        run: npm ci
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Contrast of every text color pair
+        run: npm run check:contrast
+
+      - name: Internal links and images (html-proofer)
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Internal links and images (node)
+        run: npm run check:links
+
+      - name: Accessibility, phone layout and console errors
+        run: npm run check:a11y
+
+      - name: Speed budgets (Lighthouse)
+        run: npm run check:perf
+
+      - name: Screenshots for review
+        if: always()
+        run: npm run screenshots -- .screenshots
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: .screenshots
+          retention-days: 14

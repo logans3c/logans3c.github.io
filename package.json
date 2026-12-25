@@ -1,0 +1,24 @@
+{
+  "name": "logan0x-blog-checks",
+  "private": true,
+  "description": "Quality checks for the logan0x blog: contrast, links, accessibility, speed and screenshots.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check:contrast": "node tools/check-contrast.mjs",
+    "check:links": "node tools/check-links.mjs _site",
+    "check:a11y": "node tools/check-a11y.mjs _site",
+    "check:perf": "node tools/check-perf.mjs _site",
+    "screenshots": "node tools/screenshots.mjs _site",
+    "check": "npm run check:contrast && npm run check:links && npm run check:a11y && npm run check:perf"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "chrome-launcher": "^1.2.3",
+    "js-yaml": "^4.3.3",
+    "lighthouse": "^12.8.2",
+    "puppeteer-core": "^24.43.1"
+  }
+}
