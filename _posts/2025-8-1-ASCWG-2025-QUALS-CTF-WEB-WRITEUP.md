@@ -23,13 +23,13 @@ Quick heads up: this writeup might be a bit rough around the edges with missing 
 
 > **WE GOT FIRST BLOOD ON THIS ONE **
 
-![alt text](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 212352 1.webp>)
+![The Redirect Havoc challenge card: Web, 1000 points, 1 submit](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 212352 1.webp>)
 
 ### The Challenge Overview
 
 This was a straightforward web app written in Python. The app had a simple login page and an endpoint to view files (including the flag) stored on MinIO. The key insight was that the app was running in debug mode, which meant any errors would leak sensitive information - and boy, did we get lucky with what it leaked!
 
-![alt text](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 214543.webp>)
+![The challenge login page, titled MinIO Login](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 214543.webp>)
 
 ### The Discovery Process
 
@@ -55,7 +55,7 @@ The `jku` (JWK Set URL) header tells the JWT verifier where to fetch the public 
 **The key generation step**: I had to set up my webhook to serve a proper JWK Set containing the public key, while using the corresponding private key to sign my JWT. 
 
 **Final hurdle**:
-![alt text](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 214530.webp>)
+![Logged in as None: opening the flag bucket says You should be admin](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 214530.webp>)
 I got the JWT working and got a pseudo login hahaha , but I wasn't admin yet! Turns out I was using a `username` claim with the value "admin", but the app actually expected a `user` claim with the value "admin". Complete guess work, but hey, it worked! Finally grabbed that flag and secured first blood.
 
 ### The Claude Surprise
@@ -639,7 +639,7 @@ Exploit.html :
 </html>
 ```
 
-![alt text](</assets/img/blog/attachments_ASCWG/Pasted image 20250803062052.webp>)
+![The JWKS Generator and JWT Signer tool, with a jku header that goes through "/redirect" to webhook.site](</assets/img/blog/attachments_ASCWG/Pasted image 20250803062052.webp>)
 
 this MF wrote a pretty tool.
 
@@ -1049,7 +1049,7 @@ I basically started by building the challenge on my localhost, then began experi
 ```txt
 Error reading file: Cannot create phar '/var/www/html/uploads/x', file extension (or combination) not recognised or the directory does not exist
 ```
-![alt text](</assets/img/blog/attachments_ASCWG/Pasted image 20250804124818.webp>)
+![Burp Suite: a GET request to "/?report=x" returns the error Cannot create phar](</assets/img/blog/attachments_ASCWG/Pasted image 20250804124818.webp>)
 
 So I searched for that error message in [phar.c](https://github.com/php/php-src/blob/master/ext/phar/phar.c)
 
@@ -1344,7 +1344,7 @@ asyncio.run(main())
 ## Unseen Path to secret
 
 So I land on this "Site Under Construction" page
-![alt text](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 180956.webp>)
+![The DevPortal Site Under Construction page, powered by Github, PHP, SQLite and Apache](</assets/img/blog/attachments_ASCWG/Screenshot 2025-08-01 180956.webp>)
 and it's exactly as boring as it sounds. But down at the bottom there's this little "Powered by Github ..." also the "DevPortal" thing  caught my eye. , so naturally I tried `/.git/` first.
 
 I Got a 403 Forbidden when i tried it, but that doesn't mean game over.

@@ -64,7 +64,7 @@ if (custom_sign($_GET['msg'], $yek, safe_sign($_GET['key'])) === $_GET['hash']) 
 4. Final result must match `$_GET['hash']`
 
 The app takes three parameters and do that :
-![alt text](</assets/img/blog/attachments-certay/Pasted image 20250716130912.webp>)
+![Dashboard source: notes are shown only if custom_sign(msg, $yek, safe_sign(key)) equals hash](</assets/img/blog/attachments-certay/Pasted image 20250716130912.webp>)
 
 
 ## Exploit Chain
@@ -123,7 +123,7 @@ if (isset($_GET['msg']) && isset($_GET['hash']) && isset($_GET['key'])) {
 Warning: openssl_encrypt() expects parameter 1 to be string, array given in /home/user/scripts/code.php on line 7
 NULL
 ```
-![alt text](</assets/img/blog/attachments-certay/Pasted image 20250716132852.webp>)
+![PHP sandbox: calling safe_sign with an array prints a warning and returns NULL](</assets/img/blog/attachments-certay/Pasted image 20250716132852.webp>)
 
 - **Impact**: 
 
