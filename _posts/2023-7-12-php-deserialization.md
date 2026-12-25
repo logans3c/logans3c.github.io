@@ -217,11 +217,11 @@ the output will be: `TzoxNDoiQ3VzdG9tVGVtcGxhdGUiOjI6e3M6MzM6IgBDdXN0b21UZW1wbGF
 
 request :
 
-![request.png](/media/WEB_EXPLOITAION/request.png)
+![request.png](/media/WEB_EXPLOITAION/request.webp)
 
 response: you will receive an error in the response but the lab is actually solved.
 
-![error.png](/media/WEB_EXPLOITAION/error.png)
+![error.png](/media/WEB_EXPLOITAION/error.webp)
 
 solved :
 

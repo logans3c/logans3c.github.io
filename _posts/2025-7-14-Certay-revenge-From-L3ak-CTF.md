@@ -2,7 +2,7 @@
 title:  "Certay revenge Web Challenge - From L3ak CTF"
 description: Web challenge from L3ak CTF, a simple note-taking system with user authentication, where the goal is to bypass the required hash using PHP language pitfalls.
 image: 
-  path: /assets/img/blog/attachments-certay/98412db5-a8b3-467e-aaaf-f3f6f8cbfd40.png
+  path: /assets/img/blog/attachments-certay/98412db5-a8b3-467e-aaaf-f3f6f8cbfd40.jpg
 date:   2025-07-15 13:49:56 +0300
 categories: [Web, CTFs]
 tags: [PHP, Cryptography]
@@ -64,7 +64,7 @@ if (custom_sign($_GET['msg'], $yek, safe_sign($_GET['key'])) === $_GET['hash']) 
 4. Final result must match `$_GET['hash']`
 
 The app takes three parameters and do that :
-![alt text](<../assets/img/blog/attachments-certay/Pasted image 20250716130912.png>)
+![alt text](</assets/img/blog/attachments-certay/Pasted image 20250716130912.webp>)
 
 
 ## Exploit Chain
@@ -123,7 +123,7 @@ if (isset($_GET['msg']) && isset($_GET['hash']) && isset($_GET['key'])) {
 Warning: openssl_encrypt() expects parameter 1 to be string, array given in /home/user/scripts/code.php on line 7
 NULL
 ```
-![alt text](<../assets/img/blog/attachments-certay/Pasted image 20250716132852.png>)
+![alt text](</assets/img/blog/attachments-certay/Pasted image 20250716132852.webp>)
 
 - **Impact**: 
 
@@ -210,4 +210,4 @@ if (isset($_GET['msg']) && isset($_GET['hash']) && isset($_GET['key'])) {
 http://server/dashboard.php?msg=test&key[]=&hash=2HB5iFgiP0Vk00CxA%2FZSew%3D%3D
 ```
 
-![Getting the Flag](<../assets/img/blog/attachments-certay/Screenshot 2025-07-14 161837.png>)
+![Getting the Flag](</assets/img/blog/attachments-certay/Screenshot 2025-07-14 161837.webp>)

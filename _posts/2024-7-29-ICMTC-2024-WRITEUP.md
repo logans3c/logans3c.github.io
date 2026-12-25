@@ -172,7 +172,7 @@ how the admin credentials will be sent to us? the admin credentials are sent in 
 
 you can use webhook site like `webhook.site` to receive the request and log the headers.
 
-![webhook](/assets/img/blog/icmtc/internship_creds.png)
+![webhook](/assets/img/blog/icmtc/internship_creds.webp)
 The credentials are sent to us in the `Authorization` header and was base64 encoded but the webhook site decoded it for us.
 > you will need to add the CORS header to your webhook url, you can do that from edit url button in webhook.site.
 
@@ -199,7 +199,7 @@ Then i start testing for SQL injection and i found nothing.
 Then I Found that the Framework is `express` and `nodejs` so i started testing for `NoSQL injection` as this framework usually using NoSQL databases like `MongoDB`.
 
 and i successfully broke the reset password functionality.
-![NoSql](/assets/img/blog/icmtc/NoSql.png)
+![NoSql](/assets/img/blog/icmtc/NoSql.webp)
 
 > THIS NOT MEANS THAT THE VULN HERE IS NOSQL INJECTION , IT JUST A ACCIDENT, BUT THE VULN IS `PRISMA INJECTION` I TAUGHT FIRST IT'S NOSQL INJECTION BUT THE EXPERIENCED GEEK @abd0ghazy CORRECTED ME After he read the writeup AND TOLD ME IT'S `PRISMA INJECTION` AND ALSO RECOMMENDED THIS SOURCE https://www.elttam.com/blog/plorming-your-primsa-orm/ TO LEARN MORE ABOUT PRISMA INJECTION.
 
@@ -216,7 +216,7 @@ const user = await prisma.user.findUnique({
 ```
 After some research i found that i can add another field to the query and it will be executed.
 so i added a dummy field like `e` to show the error message. And fortunately the error message is very clear here is all the fields i can add beside the email field.
-![NoSql](/assets/img/blog/icmtc/NoSql2.png)
+![NoSql](/assets/img/blog/icmtc/NoSql2.webp)
 
 Then let's get some new error
 we will make the query like that :
@@ -231,7 +231,7 @@ const user = await prisma.user.findUnique({
   });
 
   ```
-![NoSql](/assets/img/blog/icmtc/NoSql3.png)
+![NoSql](/assets/img/blog/icmtc/NoSql3.webp)
 
 And again the error message is very clear and it says that the argument `e` is not valid so we can't use it.
 
@@ -314,11 +314,11 @@ print('Successfully brute forced token:', token_prefix + urllib.parse.unquote(re
 This challenge is about finding the flag in a file that is being served by the server.\
 The Flag path is in html comment in the front end source code.
 
-![file_pattern](/assets/img/blog/icmtc/File_Pattern.png)
+![file_pattern](/assets/img/blog/icmtc/File_Pattern.webp)
 
 ### Basic Test
 i just started by playing with the pattern field to see what will happen 
-![file_pattern](/assets/img/blog/icmtc/file_pattern2.png)
+![file_pattern](/assets/img/blog/icmtc/file_pattern2.webp)
 
 The output gives you the position of the `sequence` you entered in the `pattern` field.
 

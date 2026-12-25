@@ -18,11 +18,11 @@ WE GOT 7TH IN THE QUALIFICATIONS .
 
 AND WE SOLVED `5 OUT OF 7` WEB CHALLENGES
 
-![Screenshot (336).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(336).png)
+![Screenshot (336).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(336).webp)
 
 # SADQL (600 POINT - MEDIUM )
 
-![logo_1.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/logo_1.png)
+![logo_1.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/logo_1.webp)
 
 JUST a basic login page and no other directories found
 
@@ -85,11 +85,11 @@ the error indicates that `addslashes()` is used to escape the input , it’s my 
 
 and this is our payload :
 
-![before_filter.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/before_filter.png)
+![before_filter.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/before_filter.webp)
 
 with a little focus on the error you can understand that the application have some filters as he filtered `or` from our payload , so we will try to bypass it 
 
-![or_filter.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/or_filter.png)
+![or_filter.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/or_filter.webp)
 
 so we are able to skip filter for or successfully. but there is another filter for white spaces.
 
@@ -97,7 +97,7 @@ i just used  [basic technique](https://portswigger.net/support/sql-injection-byp
 
 so let’s craft the final payload :
 
-![result_1.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/result_1.png)
+![result_1.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/result_1.webp)
 
 BINGOOOOOO WE GET OUR FLAG !!!!!!!!!!!!
 
@@ -239,11 +239,11 @@ SO it can’t be executed.
 
 again , after time a good idea get into my mind and it was why not to copy the `flag.php` to `flag.txt` and access it with  `http://34.18.3.149:8000//xchal.php?name=flag.txt`
 
-![Screenshot (318).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(318).png)
+![Screenshot (318).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(318).webp)
 
 Let’s try to access the flag :
 
-![Screenshot (319).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(319).png)
+![Screenshot (319).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(319).webp)
 
 WE GOT IT !!!!!!!!!!!!!!!!!!!
 
@@ -274,7 +274,7 @@ so tried to access the flag with : `http://ip:port/?url=/tmp/ASCWG/flag.txt`
 
 this time the server gives it another response :
 
-![Screenshot (323).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(323).png)
+![Screenshot (323).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(323).webp)
 
 i tried another paths and some response, i tried also to set the value of of the parameter to be an empty value `?url=` but i returned with the same response 
 
@@ -308,7 +308,7 @@ from this source code know some juicy information
 
 i logged in and found that :   
 
-![Screenshot (325).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(325).png)
+![Screenshot (325).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(325).webp)
 
 REGULAR USER !!!!!!!!!!!!!!!!!!!!!!!!!!!
 
@@ -326,7 +326,7 @@ the whole scenario came to my mind in this moment : we will decode the token , b
 
 let’s do it :
 
-![Screenshot (329).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(329).png)
+![Screenshot (329).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(329).webp)
 
 so it’s clear now , we will brute force the secret the modify the token to be like that `{"is_admin":true,"user_id":"1","username":"admin"}`
 
@@ -334,7 +334,7 @@ and in these tasks we will use the awesome tool [Flask-Unsign](https://github.co
 
 1- brute force the secret key
 
-![brute.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/brute.png)
+![brute.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/brute.webp)
 
 the secret key is `amorlove`
 
@@ -347,7 +347,7 @@ logan0x@logan0x:~/Flask-Unsign/flask_unsign$ flask-unsign --sign --cookie "{'is_
 
 now let’s get the flag :
 
-![Screenshot (331).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(331).png)
+![Screenshot (331).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(331).webp)
 
 wait whatttt where is the flag ???
 
@@ -355,20 +355,20 @@ let’s check the directories we FUZZ previously
 
 i visit the interesting one `/dashboard`
 
-![Screenshot (333).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(333).png)
+![Screenshot (333).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(333).webp)
 
 I was able to see the `/dashboard` endpoint after replacing the flask token with the altered one, which was a page for post . It printed the username and the text of the post after attempting to publish (post).
 
 So I tested the SSTI vulnerability with the typical`&#123;&#123;7*7&#125;&#125;` It also worked:
 
-![ssti.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/ssti.png)
+![ssti.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/ssti.webp)
 
 so i tried to get the flag with \{\{config\}\}
 
 but there is a filter so i can not get the response i want 
 
-![config.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/config.png)
+![config.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/config.webp)
 
 so i just tried to make a url encoding the \{\{config\}\} as a first try and woooow i got the flag.
 
-![flag.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/flag.png)
+![flag.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/flag.webp)
