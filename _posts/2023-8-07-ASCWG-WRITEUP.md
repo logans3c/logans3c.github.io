@@ -4,9 +4,9 @@ title:  "Arab Security Conference War Games Qualifications 2023"
 description: ASCWG WEB WRITEUP
 image: 
   path: /assets/img/blog/ASCWG.jpeg
-tags: [ctf]
 date:   2023-08-06 13:49:56 +0300
-category: CTFs
+categories: [Web, CTFs]
+tags: [SQL Injection, SSTI]
 ---
 HI I am Mohammed Ashraf AKA logan0x
 

@@ -4,9 +4,9 @@ title:  "Detailed Writeup about deserialization"
 description: Developing a custom gadget chain for PHP deserialization ,Portswigger lab
 image: 
   path: /assets/img/blog/dese.jpg
-tags: [PHP]
 date:   2023-07-20 13:49:56 +0300
-category: PHP
+categories: [Web, Labs]
+tags: [Insecure Deserialization, PHP]
 ---
 If We check the source of the web pages we will find that there is a single line of code in all of them:
 

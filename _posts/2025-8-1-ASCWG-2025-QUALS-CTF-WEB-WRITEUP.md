@@ -3,9 +3,9 @@ title:  "Arab Security Conference War Games (ASCWG) 2025 Quals CTF Writeup"
 description: Web challenge from ASCWG CTF.
 image: 
   path: /assets/img/blog/attachments_ASCWG/ascwg_2025.jpg
-tags: [ctf, web, sql_injection, Race_Condition, Insecure_Deserialization, JWT, RCE, PHP, Phar]
-date:   2025-07-15 13:49:56 +0300
-categories: [CTFs]
+date:   2025-08-06 04:17:11 +0300
+categories: [Web, CTFs]
+tags: [JWT, Insecure Deserialization, Race Condition, SQL Injection]
 ---
 
 # Arab Security Conference Quals CTF Writeup - Team 4ay 5amseena
