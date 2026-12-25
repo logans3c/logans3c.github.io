@@ -1,0 +1,5 @@
+<ol class="toc__list">
+  {%- for item in include.items %}
+  <li class="toc__item toc__item--h{{ item.level }}"><a href="#{{ item.id }}">{{ item.text | escape }}</a></li>
+  {%- endfor %}
+</ol>

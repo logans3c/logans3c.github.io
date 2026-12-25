@@ -1,0 +1,33 @@
+{%- comment -%}
+  A post as a comic panel.
+  Parameters: post, size ("cover" or "panel"), heading (h2 or h3).
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign h = include.heading | default: "h3" -%}
+{%- assign src = p.image.path | default: p.image -%}
+<article class="card card--{{ include.size }}{% unless src %} card--text{% endunless %}">
+  {%- if src %}
+  {%- assign size = src | image_size %}
+  <div class="card__art">
+    {%- assign srcset = src | cover_srcset %}
+    <img src="{{ src | relative_url }}"{% if srcset %} srcset="{{ srcset }}" sizes="{% if include.size == 'cover' %}(min-width: 52rem) 34rem, 100vw{% else %}(min-width: 52rem) 40vw, 100vw{% endif %}"{% endif %} alt=""{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %} loading="lazy" decoding="async">
+  </div>
+  {%- else %}
+  <div class="card__art card__art--type" aria-hidden="true">
+    <span>{{ p.categories.first | default: "Hunt" }}</span>
+  </div>
+  {%- endif %}
+  <div class="card__body">
+    <p class="card__kicker">{{ p.categories | join: " / " }}</p>
+    <{{ h }} class="card__title"><a class="card__link" href="{{ p.url | relative_url }}">{{ p.title }}</a></{{ h }}>
+    {%- if p.description %}
+    <p class="card__desc">{{ p.description | strip_html | truncate: 160 }}</p>
+    {%- endif %}
+    <p class="card__meta">
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+      {%- if p.case.rank %}
+      <span class="card__rank">{{ p.case.rank | ordinal }}{% if p.case.teams %} of {{ p.case.teams }}{% endif %}</span>
+      {%- endif %}
+    </p>
+  </div>
+</article>

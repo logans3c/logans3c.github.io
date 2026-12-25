@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__panel">
+    <div class="hero__text">
+      <p class="hero__kicker">{{ site.tagline }}</p>
+      <h1 id="hero-title" class="hero__title">{{ site.title | downcase | escape | replace: "0", '<span class="zero">0</span>' }}</h1>
+      <p class="hero__lede">Writeups from the hunt: how each bug was tracked down, the dead ends on the way, and the exploit that finished it.</p>
+      <ul class="hero__record" aria-label="Highlights">
+        {%- for item in site.data.record.highlights %}
+        <li><strong>{{ item.value }}</strong> <span>{{ item.label }}</span></li>
+        {%- endfor %}
+        <li><strong>{{ posts.size }}</strong> <span>hunts written up</span></li>
+      </ul>
+    </div>
+    {% include svg/claws-hero.svg %}
+  </div>
+</section>
+
+{%- assign latest = posts.first %}
+<section class="latest" aria-labelledby="latest-title">
+  <h2 id="latest-title" class="section-label">Latest hunt</h2>
+  {% include post-card.html post=latest size="cover" heading="h3" %}
+</section>
+
+<section class="hunts" aria-labelledby="hunts-title">
+  <h2 id="hunts-title" class="section-label">All hunts</h2>
+  {%- comment -%}
+    Comic panel rhythm on a 6 column grid: 4+2, 2+4, 3+3, repeat.
+    The last panel stretches to fill its row.
+  {%- endcomment -%}
+  {%- assign rhythm = "4,2,2,4,3,3" | split: "," -%}
+  {%- assign col = 0 -%}
+  <ol class="panel-grid">
+    {%- for post in posts offset: 1 %}
+    {%- assign i = forloop.index0 | modulo: 6 %}
+    {%- assign span = rhythm[i] | plus: 0 %}
+    {%- if forloop.last %}{% assign span = 6 | minus: col %}{% endif %}
+    {%- assign col = col | plus: span | modulo: 6 %}
+    <li class="panel-grid__item" style="--span: {{ span }}">
+      {% include post-card.html post=post size="panel" heading="h3" %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>

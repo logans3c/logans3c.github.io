@@ -1,0 +1,10 @@
+{%- comment -%} A plain list of posts. Parameter: posts. {%- endcomment -%}
+<ol class="post-list">
+  {%- for p in include.posts %}
+  <li class="post-list__item">
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+    <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    <span class="post-list__cats">{{ p.categories | join: " / " }}</span>
+  </li>
+  {%- endfor %}
+</ol>

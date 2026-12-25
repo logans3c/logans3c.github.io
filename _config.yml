@@ -1,7 +1,11 @@
 # The Site Configuration
 
-# Import the theme
-theme: jekyll-theme-chirpy
+# The logan0x theme lives in this repo: _layouts, _includes, _sass, _plugins.
+plugins:
+  - jekyll-archives
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
@@ -163,7 +167,7 @@ kramdown:
     span:
       line_numbers: false
     block:
-      line_numbers: true
+      line_numbers: false
       start_line: 1
 
 collections:

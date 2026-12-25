@@ -1,0 +1,165 @@
+// A post as a comic panel. The whole card is clickable through the title link.
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: var(--border) solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--c-ochre);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.card__art {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: var(--border) solid var(--c-line);
+  background: var(--c-ink);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.panel-grid .card__art {
+  aspect-ratio: auto;
+  height: clamp(10rem, 17vw, 14rem);
+}
+
+// Posts without a cover get a typographic panel with halftone dots.
+.card__art--type {
+  container-type: inline-size;
+  display: grid;
+  place-items: end start;
+  padding: var(--s-4) var(--s-5);
+  background-image: var(--dots-coat-raised);
+
+  span {
+    color: var(--c-ochre);
+    font-family: var(--font-display);
+    // Sized to the panel, so long words like CRYPTOGRAPHY fit narrow panels.
+    font-size: clamp(1.8rem, 15cqi, 4rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+
+.card__kicker {
+  margin: 0;
+  color: var(--c-steel);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.card__link {
+  color: var(--c-bone);
+  text-decoration: none;
+
+  // Stretch the link over the whole card.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &:hover {
+    color: var(--c-bone);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 3px solid var(--c-peach);
+      outline-offset: -3px;
+    }
+  }
+}
+
+.card__desc {
+  margin: 0;
+  color: var(--c-ash);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin: auto 0 0;
+  padding-top: var(--s-2);
+  color: var(--c-steel);
+  font-size: 0.85rem;
+}
+
+.card__rank {
+  padding: 0.1em 0.5em;
+  border: 1px solid var(--c-ochre);
+  border-radius: var(--radius);
+  color: var(--c-ochre);
+  font-weight: 600;
+}
+
+// The latest hunt: a big cover with the art on the side.
+.card--cover {
+  @media (min-width: 52rem) {
+    flex-direction: row;
+
+    .card__art {
+      flex: 0 0 46%;
+      aspect-ratio: auto;
+      height: clamp(18rem, 30vw, 24rem);
+      border-bottom: 0;
+      border-right: var(--border) solid var(--c-line);
+    }
+
+    .card__body {
+      justify-content: center;
+      padding: var(--s-6) var(--s-7);
+    }
+  }
+
+  .card__title {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+
+  .card__desc {
+    font-size: 1.05rem;
+  }
+}

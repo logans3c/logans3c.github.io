@@ -1,0 +1,9 @@
+---
+layout: page
+---
+{%- assign tags = site.tags | sort -%}
+<ul class="tag-list">
+  {%- for tag in tags %}
+  <li><a href="{{ tag[0] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag[0] }} <span class="count">{{ tag[1].size }}</span></a></li>
+  {%- endfor %}
+</ul>

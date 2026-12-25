@@ -1,0 +1,98 @@
+// Hidden blocks written with Obsidian syntax: > [!flag]- Label
+// They are <details> elements, so they open without JavaScript and work with
+// the keyboard and screen readers. Task 20 adds the ink tearing animation.
+
+.reveal {
+  --accent: var(--c-ochre);
+  border: var(--border) solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+
+  &[open] {
+    border-color: var(--accent);
+  }
+}
+
+.reveal__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 4.5rem;
+  padding: var(--s-4) var(--s-5);
+  overflow: hidden;
+  background-color: var(--c-ink);
+  background-image: var(--dots-coat-raised);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover .reveal__hint {
+    border-color: var(--accent);
+    color: var(--c-bone);
+  }
+
+  .reveal[open] > & {
+    min-height: 0;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--c-line);
+    background-image: none;
+  }
+}
+
+.callout__label {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+
+  .reveal & {
+    color: var(--c-bone);
+  }
+}
+
+.reveal__hint {
+  flex: none;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  color: var(--c-ash);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  &::before {
+    content: "Reveal";
+  }
+
+  .reveal[open] & {
+    font-size: 0;
+
+    &::before {
+      content: "Hide";
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.reveal__content {
+  padding: var(--s-5);
+
+  > * {
+    margin-block: 0 var(--s-4);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.reveal--spoiler,
+.reveal--solution {
+  --accent: var(--c-blue);
+}

@@ -1,0 +1,150 @@
+// Home page: the worn yellow hero panel, then the latest hunt and the panel grid.
+
+.hero {
+  width: min(100% - 2 * var(--s-5), var(--wrap));
+  margin: var(--s-6) auto var(--s-8);
+}
+
+.hero__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  min-height: clamp(26rem, 64vh, 38rem);
+  overflow: hidden;
+  border: 3px solid var(--c-on-yellow);
+  border-radius: var(--radius);
+  background-color: var(--c-yellow);
+  // Worn paper: grain texture, darker edges, and Ben-Day dots in the corner.
+  background-image:
+    url("/assets/img/texture/grain.webp"),
+    radial-gradient(circle at 18% 0%, transparent 55%, rgb(80 50 0 / 0.22) 100%),
+    var(--dots-yellow-shade);
+  background-size: 128px 128px, 100% 100%, 11px 11px;
+  background-position: 0 0, 0 0, 0 0;
+  color: var(--c-on-yellow);
+  box-shadow: 8px 8px 0 var(--c-coat-raised);
+
+  // Fade the dots so they only sit in the lower left corner, like a print shadow.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(35deg, transparent 30%, var(--c-yellow) 62%);
+    mix-blend-mode: normal;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  @media (max-width: 52rem) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 9rem auto;
+    min-height: 0;
+  }
+}
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  padding: var(--s-7) var(--s-6) var(--s-6);
+
+  @media (max-width: 52rem) {
+    grid-row: 2;
+    padding: var(--s-4) var(--s-5) var(--s-6);
+  }
+}
+
+.hero__kicker {
+  margin: 0 0 var(--s-2);
+  color: var(--c-on-yellow-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 15vw, 10.5rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.hero__lede {
+  max-width: 34ch;
+  margin: var(--s-5) 0 var(--s-6);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero__record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border: 2px solid var(--c-on-yellow);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.12);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+}
+
+.hero__claws {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: var(--c-ink);
+
+  @media (max-width: 52rem) {
+    grid-row: 1;
+  }
+}
+
+.latest,
+.hunts {
+  width: min(100% - 2 * var(--s-5), var(--wrap));
+  margin: 0 auto var(--s-8);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 52rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-grid__item {
+  display: flex;
+  grid-column: span var(--span, 3);
+
+  @media (max-width: 52rem) {
+    grid-column: auto;
+  }
+}

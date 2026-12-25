@@ -1,0 +1,248 @@
+// Simple pages: About, Topics, Archive, topic and technique listings, 404.
+
+.page {
+  width: min(100% - 2 * var(--s-5), var(--measure));
+  margin-inline: auto;
+  padding-block: var(--s-7) var(--s-8);
+}
+
+.page__kicker {
+  margin: 0 0 var(--s-2);
+  color: var(--c-steel);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.page__lede {
+  margin: var(--s-3) 0 var(--s-6);
+  color: var(--c-ash);
+  font-size: 1.15rem;
+}
+
+.post-list {
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  list-style: none;
+}
+
+.post-list__item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--s-1) var(--s-4);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--c-line);
+
+  time,
+  .post-list__cats {
+    color: var(--c-steel);
+    font-size: 0.85rem;
+  }
+
+  time {
+    padding-top: 0.2em;
+  }
+
+  a {
+    color: var(--c-bone);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--c-ochre);
+    }
+  }
+
+  .post-list__cats {
+    grid-column: 2;
+  }
+
+  @media (max-width: 30rem) {
+    grid-template-columns: 1fr;
+
+    .post-list__cats {
+      grid-column: 1;
+    }
+  }
+}
+
+.archive-year h2 {
+  margin: var(--s-7) 0 var(--s-2);
+  color: var(--c-ochre);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--s-4);
+  margin: 0 0 var(--s-7);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: var(--s-4) var(--s-5);
+    border: var(--border) solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-coat);
+  }
+
+  a {
+    color: var(--c-bone);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  li {
+    position: relative;
+
+    &:hover {
+      border-color: var(--c-ochre);
+    }
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 2rem;
+    padding: var(--s-1) var(--s-3);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    color: var(--c-bone);
+    font-size: 0.9rem;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--c-ochre);
+      color: var(--c-ochre);
+    }
+  }
+}
+
+.count {
+  color: var(--c-steel);
+  font-size: 0.85rem;
+}
+
+// Style guide page (/lab/styleguide/).
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  font-size: 0.85rem;
+
+  & + & {
+    margin-top: 0;
+  }
+}
+
+.swatch__chip {
+  height: 3.5rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.swatch__name {
+  font-weight: 600;
+}
+
+.type-specimen {
+  display: grid;
+  gap: var(--s-4);
+
+  p {
+    margin: 0;
+  }
+}
+
+.type-specimen__display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.type-specimen__inline {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.type-specimen__note {
+  color: var(--c-ash);
+}
+
+// Mascot sketch page (/lab/mascot/).
+.mascot-poses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s-5);
+
+  figure {
+    margin: 0;
+    padding: var(--s-4);
+    border: var(--border) solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-coat);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    border: 0;
+  }
+
+  figcaption {
+    margin-top: var(--s-3);
+    color: var(--c-ash);
+    font-size: 0.9rem;
+  }
+}
+
+.layout-page .page:has(.mascot-poses) {
+  width: min(100% - 2 * var(--s-5), 60rem);
+}

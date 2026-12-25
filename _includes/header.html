@@ -1,0 +1,20 @@
+{%- assign nav = "/|Home,/categories/|Topics,/archives/|Archive,/about/|About" | split: "," -%}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% include svg/claw-mark.svg %}
+      <span class="brand__name">{{ site.title | downcase | escape | replace: "0", '<span class="zero">0</span>' }}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {%- for item in nav %}
+        {%- assign parts = item | split: "|" %}
+        {%- assign here = false %}
+        {%- if page.url == parts[0] %}{% assign here = true %}{% endif %}
+        {%- if parts[0] == "/categories/" and page.layout == "category" %}{% assign here = true %}{% endif %}
+        <li><a href="{{ parts[0] | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

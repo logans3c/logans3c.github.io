@@ -1,0 +1,76 @@
+---
+layout: default
+scripts:
+  - /assets/js/post.js
+---
+{%- assign toc = content | toc_items -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+{%- assign src = page.image.path | default: page.image -%}
+<article class="post{% if toc.size > 2 %} post--has-toc{% endif %}">
+  <header class="post__header">
+    {%- if page.categories.size > 0 %}
+    <p class="post__kicker">
+      {%- for c in page.categories %}
+      <a href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c }}</a>{% unless forloop.last %}<span aria-hidden="true"> / </span>{% endunless %}
+      {%- endfor %}
+    </p>
+    {%- endif %}
+    <h1 class="post__title">{{ page.title }}</h1>
+    {%- if page.description %}
+    <p class="post__lede">{{ page.description }}</p>
+    {%- endif %}
+    <p class="post__meta">
+      <span>By {{ page.author | default: site.social.name }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.updated %}
+      <span>Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%B %-d, %Y" }}</time></span>
+      {%- endif %}
+      <span>{{ minutes }} min read</span>
+    </p>
+  </header>
+
+  {%- if src %}
+  {%- assign size = src | image_size %}
+  <figure class="post__cover">
+    {%- assign srcset = src | cover_srcset %}
+    <img src="{{ src | relative_url }}"{% if srcset %} srcset="{{ srcset }}" sizes="(min-width: 72rem) 68rem, calc(100vw - 3rem)"{% endif %} alt="{{ page.image.alt | default: '' | escape }}"{% if size %} width="{{ size[0] }}" height="{{ size[1] }}"{% endif %} fetchpriority="high">
+  </figure>
+  {%- endif %}
+
+  {% include case-file.html %}
+
+  <div class="post__body">
+    {%- if toc.size > 2 %}
+    <details class="toc toc--inline">
+      <summary>Contents</summary>
+      {% include toc.html items=toc %}
+    </details>
+    <nav class="toc toc--side" aria-label="Contents">
+      <p class="toc__title">Contents</p>
+      {% include toc.html items=toc %}
+    </nav>
+    {%- endif %}
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+
+  <footer class="post__footer">
+    {%- if page.tags.size > 0 %}
+    <ul class="tag-list" aria-label="Techniques">
+      {%- for t in page.tags %}
+      <li><a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ t }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <nav class="post-nav" aria-label="More hunts">
+      {%- if page.previous %}
+      <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url | relative_url }}"><span>Older hunt</span>{{ page.previous.title }}</a>
+      {%- endif %}
+      {%- if page.next %}
+      <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}"><span>Newer hunt</span>{{ page.next.title }}</a>
+      {%- endif %}
+    </nav>
+  </footer>
+</article>

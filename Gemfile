@@ -2,7 +2,14 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 7.0", ">= 7.0.1"
+gem "jekyll", "~> 4.4"
+
+group :jekyll_plugins do
+  gem "jekyll-archives", "~> 2.3"
+  gem "jekyll-feed", "~> 0.17"
+  gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-sitemap", "~> 1.4"
+end
 
 group :test do
   gem "html-proofer", "~> 5.0"

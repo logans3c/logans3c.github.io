@@ -1,0 +1,16 @@
+---
+layout: page
+---
+{%- assign cats = site.categories | sort -%}
+<ul class="topic-list">
+  {%- for cat in cats %}
+  <li><a href="{{ cat[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ cat[0] }}</a> <span class="count">{{ cat[1].size }}</span></li>
+  {%- endfor %}
+</ul>
+<h2>Techniques</h2>
+{%- assign tags = site.tags | sort -%}
+<ul class="tag-list">
+  {%- for tag in tags %}
+  <li><a href="{{ tag[0] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag[0] }} <span class="count">{{ tag[1].size }}</span></a></li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,172 @@
+:root {
+  --font-body: "Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --font-mono: "Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  --wrap: 75rem;          // page width
+  --measure: 70ch;        // reading width, about 70 characters per line
+  --radius: 3px;
+  --border: 2px;
+  --header-h: 4rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--s-4));
+
+  @media (max-width: 40rem) {
+    scroll-padding-top: var(--s-4);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--c-ink);
+  color: var(--c-bone);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+
+  @media (min-width: 48rem) {
+    font-size: 1.125rem;
+  }
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--c-ochre);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--c-peach);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-peach);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--c-ochre);
+  color: var(--c-ink);
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+// The display font has no slashed zero, so "logan0x" would read "loganox".
+// One claw slash through the zero fixes that and matches the claw mark.
+.zero {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: 8%;
+    width: 0.1em;
+    margin-left: -0.05em;
+    border-radius: 0.05em;
+    background: var(--zero-slash, currentColor);
+    transform: rotate(24deg);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-yellow);
+  color: var(--c-on-yellow);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: var(--s-3);
+  }
+}
+
+.wrap {
+  width: min(100% - 2 * var(--s-5), var(--wrap));
+  margin-inline: auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-5);
+  color: var(--c-steel);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--c-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

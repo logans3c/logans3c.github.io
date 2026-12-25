@@ -1,0 +1,145 @@
+// Code: inline code, code blocks, the toolbar added by post.js, and colors.
+
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.prose .highlighter-rouge,
+.prose > pre {
+  position: relative;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+  color: var(--code-text);
+}
+
+.highlighter-rouge pre,
+.prose > pre {
+  padding: var(--s-4) var(--s-5);
+}
+
+// Long posts have thousands of colored code tokens. Let the browser skip laying
+// out code blocks until they come near the screen.
+.prose .highlighter-rouge {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 16rem;
+}
+
+.highlight {
+  margin: 0;
+}
+
+// Toolbar: language and copy button. Only exists when JavaScript runs.
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+  color: var(--c-steel);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.code-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 2rem;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--c-ash);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--c-line);
+    color: var(--c-bone);
+  }
+}
+
+// Long blocks are folded to their first lines.
+.is-folded pre {
+  max-height: calc(1.6em * var(--fold-lines, 18) + 2 * var(--s-4));
+  overflow-y: hidden;
+}
+
+.code-fold {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--s-2);
+  border-top: 1px solid var(--c-line);
+
+  .is-folded &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 4.5rem;
+    background: linear-gradient(transparent, var(--c-coat));
+    pointer-events: none;
+  }
+
+  .code-btn {
+    border-color: var(--c-line);
+    color: var(--c-bone);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: none;
+
+    &:hover {
+      border-color: var(--c-ochre);
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Syntax colors (Rouge token classes). Values live in _data/tokens.yml.
+.highlight {
+  .c, .c1, .cm, .cs, .cd, .cp, .ch { color: var(--code-comment); font-style: italic; }
+  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--code-keyword); }
+  .kc, .kt { color: var(--code-keyword); }
+  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: var(--code-string); }
+  .m, .mi, .mf, .mh, .mo, .mb, .il { color: var(--code-number); }
+  .nf, .fm, .nb, .bp { color: var(--code-function); }
+  .nc, .nn, .ne, .nd { color: var(--code-name); }
+  .nt { color: var(--code-tag); }
+  .na, .nl { color: var(--code-attribute); }
+  .nv, .vi, .vg, .vc, .no { color: var(--code-name); }
+  .gi { color: var(--code-inserted); }
+  .gd { color: var(--code-deleted); }
+  .gh, .gu { color: var(--code-keyword); font-weight: 600; }
+  .err { color: var(--code-deleted); }
+}

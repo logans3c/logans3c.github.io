@@ -1,0 +1,9 @@
+# Highlights shown on the home page. Every fact here comes from a writeup.
+# The Hunts page and the About timeline will use this file later.
+highlights:
+  - value: "4th"
+    label: of 434 teams, ASCWG 2025 quals
+  - value: "2"
+    label: first bloods at ASCWG 2025
+  - value: "4th"
+    label: ICMTC 2024 finals

@@ -1,0 +1,178 @@
+// The text of posts and pages.
+
+.prose {
+  overflow-wrap: break-word;
+
+  > * {
+    margin-block: 0 var(--s-5);
+  }
+
+  h2 {
+    margin-top: var(--s-8);
+    margin-bottom: var(--s-4);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin-top: var(--s-7);
+    margin-bottom: var(--s-3);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin-top: var(--s-6);
+    margin-bottom: var(--s-3);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li + li {
+    margin-top: var(--s-2);
+  }
+
+  li > ul,
+  li > ol {
+    margin-top: var(--s-2);
+  }
+
+  strong {
+    font-weight: 650;
+    color: #fff4e3;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: var(--s-3) var(--s-5);
+    border-left: 3px solid var(--c-ochre);
+    background: var(--c-coat);
+    color: var(--c-bone);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    height: 0;
+    margin-block: var(--s-7);
+    border: 0;
+    border-top: 1px solid var(--c-line);
+  }
+
+  img {
+    display: block;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  p > img:only-child {
+    margin-inline: auto;
+  }
+
+  figure {
+    margin-inline: 0;
+  }
+
+  // Embedded videos keep their shape and never stick out on phones.
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    padding: var(--s-2) var(--s-4);
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--c-coat);
+    font-weight: 600;
+  }
+
+  // Text in Arabic reads right to left.
+  :lang(ar),
+  [dir="rtl"] {
+    font-family: var(--font-body);
+  }
+}
+
+// Callouts written with Obsidian syntax: > [!note] Title
+.callout {
+  --accent: var(--c-blue);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--c-line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+
+  > :last-child,
+  .callout__body > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout__title {
+  margin: 0 0 var(--s-2);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.callout__body > * {
+  margin-block: 0 var(--s-4);
+}
+
+.callout--warning,
+.callout--danger,
+.callout--blood {
+  --accent: var(--c-blood);
+}
+
+.callout--tip,
+.callout--success,
+.callout--flag {
+  --accent: var(--c-ochre);
+}
