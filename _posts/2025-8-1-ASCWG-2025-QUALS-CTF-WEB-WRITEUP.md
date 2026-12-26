@@ -4,7 +4,8 @@ description: Web challenge from ASCWG CTF.
 image: 
   path: /assets/img/blog/attachments_ASCWG/ascwg_2025.jpg
 date:   2025-08-06 04:17:11 +0300
-categories: [Web, CTFs]
+kind: ctf
+categories: [Web]
 tags: [JWT, Insecure Deserialization, Race Condition, SQL Injection]
 case:
   event: ASCWG 2025 Qualifiers

@@ -1,0 +1,45 @@
+# The kinds of post. Every post names one of these keys in its front matter:
+#
+#   kind: ctf
+#
+# To add a kind, add an entry here and run the build: its page (/kind/<key>/)
+# appears by itself, and posts can use it right away. A post whose kind is
+# not in this list stops the build with a message that names the post.
+#
+#   name         one post of this kind, shown on posts and cards
+#   plural       the title of the kind's page
+#   color        a color name from _data/tokens.yml, used in the topics graph
+#   description  one sentence for the kind's page and for search engines
+#   old_urls     (optional) old addresses that now lead to this kind's page
+
+ctf:
+  name: CTF writeup
+  plural: CTF writeups
+  color: ochre
+  description: Writeups of capture the flag challenges I solved, with the full exploit path.
+  old_urls: [/categories/ctfs/]
+
+lab:
+  name: Lab
+  plural: Labs
+  color: blue
+  description: Walkthroughs of practice labs and rooms from training platforms.
+  old_urls: [/categories/labs/]
+
+bug-hunting:
+  name: Bug hunting
+  plural: Bug hunting
+  color: blood
+  description: Vulnerabilities I found in real targets, written up after disclosure.
+
+research:
+  name: Research
+  plural: Research
+  color: green
+  description: Original security research and new techniques.
+
+analysis:
+  name: Analysis
+  plural: Analysis
+  color: steel
+  description: Deep looks at how a vulnerability, a tool or a piece of technology works.

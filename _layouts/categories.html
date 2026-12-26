@@ -1,13 +1,24 @@
 ---
 layout: page
 ---
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+<h2>Post kinds</h2>
+<ul class="topic-list">
+  {%- for kind in site.data.kinds %}
+  {%- assign n = posts | where: "kind", kind[0] | size %}
+  {%- if n > 0 %}
+  <li><a href="{{ kind[0] | prepend: '/kind/' | append: '/' | relative_url }}">{{ kind[1].plural }}</a> <span class="count">{{ n }}</span></li>
+  {%- endif %}
+  {%- endfor %}
+</ul>
+<h2>Categories</h2>
 {%- assign cats = site.categories | sort -%}
 <ul class="topic-list">
   {%- for cat in cats %}
   <li><a href="{{ cat[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ cat[0] }}</a> <span class="count">{{ cat[1].size }}</span></li>
   {%- endfor %}
 </ul>
-<h2>Techniques</h2>
+<h2>Tags</h2>
 {%- assign tags = site.tags | sort -%}
 <ul class="tag-list">
   {%- for tag in tags %}

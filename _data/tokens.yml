@@ -20,6 +20,7 @@ themes:
       peach: "#EDB183"      # hover, focus, highlights
       blue: "#86A9C6"       # secondary accent, used rarely
       blood: "#E0645A"      # first bloods, warnings
+      green: "#9FCF8F"      # the research kind in the topics graph
       yellow: "#E2A82F"     # worn yellow of the hero panel
       yellow-shade: "#B98320" # darker yellow for dots and edges
       on-yellow: "#120E0A"  # ink printed on yellow
@@ -52,6 +53,7 @@ contrast:
   - [blue, ink, 4.5]
   - [blood, ink, 4.5]
   - [blood, coat, 4.5]
+  - [green, ink, 4.5]
   - [on-yellow, yellow, 4.5]
   - [on-yellow-soft, yellow, 4.5]
   - [ink, ochre, 4.5]

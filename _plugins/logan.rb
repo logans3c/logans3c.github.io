@@ -13,6 +13,9 @@
 #    do not jump while screenshots load.
 # 3. Tables get a scroll wrapper so they never break the layout on phones.
 # 4. Liquid filters: toc_items (contents list) and ordinal (4 -> 4th).
+# 5. Post kinds from _data/kinds.yml: one page per kind at /kind/<key>/,
+#    redirects from old addresses, and a build error for a post whose kind
+#    is missing or not in the list.
 
 require "cgi"
 require "uri"
@@ -242,5 +245,48 @@ Jekyll::Hooks.register :site, :post_render do |site|
   style = "<style>#{css.strip}</style>"
   (site.pages + site.documents).each do |doc|
     doc.output = doc.output.sub(link, style) if doc.output&.include?(link)
+  end
+end
+
+# Post kinds. Every post has `kind:` set to a key of _data/kinds.yml; this
+# makes a page listing the posts of each kind, and small redirect pages for
+# old addresses of a kind (old_urls), so saved links keep working.
+module Logan
+  class KindPage < Jekyll::PageWithoutAFile
+    def initialize(site, key, kind)
+      super(site, site.source, "kind/#{key}", "index.html")
+      data["layout"] = "kind"
+      data["kind"] = key
+      data["title"] = kind["plural"]
+      data["description"] = kind["description"]
+    end
+  end
+
+  class RedirectPage < Jekyll::PageWithoutAFile
+    def initialize(site, from, to)
+      super(site, site.source, from.delete_prefix("/").delete_suffix("/"), "index.html")
+      data["layout"] = "redirect"
+      data["redirect_to"] = to
+      data["sitemap"] = false
+    end
+  end
+
+  class KindPages < Jekyll::Generator
+    safe true
+
+    def generate(site)
+      kinds = site.data["kinds"] || {}
+      site.posts.docs.each do |post|
+        kind = post.data["kind"]
+        next if kinds.key?(kind)
+
+        raise Jekyll::Errors::FatalException,
+              "#{post.relative_path}: kind #{kind.inspect} is not one of #{kinds.keys.join(", ")} (see _data/kinds.yml)"
+      end
+      kinds.each do |key, kind|
+        site.pages << KindPage.new(site, key, kind)
+        Array(kind["old_urls"]).each { |url| site.pages << RedirectPage.new(site, url, "/kind/#{key}/") }
+      end
+    end
   end
 end

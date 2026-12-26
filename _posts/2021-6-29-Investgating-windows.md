@@ -3,7 +3,8 @@ layout: post
 title:  "Investigating Windows"
 description: Youtube Video of Investigating Windows room 
 date:   2021-01-20 13:49:56 +0300
-categories: [Windows, Labs]
+kind: lab
+categories: [Windows]
 tags: [Digital Forensics]
 ---
 

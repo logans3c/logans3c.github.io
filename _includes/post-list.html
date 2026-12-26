@@ -4,7 +4,7 @@
   <li class="post-list__item">
     <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
     <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-    <span class="post-list__cats">{{ p.categories | join: " / " }}</span>
+    <span class="post-list__cats">{{ site.data.kinds[p.kind].name }}{% if p.categories.size > 0 %} · {{ p.categories | join: " / " }}{% endif %}</span>
   </li>
   {%- endfor %}
 </ol>

@@ -14,11 +14,11 @@
   </div>
   {%- else %}
   <div class="card__art card__art--type" aria-hidden="true">
-    <span>{{ p.categories.first | default: "Hunt" }}</span>
+    <span>{{ p.categories.first | default: site.data.kinds[p.kind].name }}</span>
   </div>
   {%- endif %}
   <div class="card__body">
-    <p class="card__kicker">{{ p.categories | join: " / " }}</p>
+    <p class="card__kicker">{{ site.data.kinds[p.kind].name }}{% if p.categories.size > 0 %} · {{ p.categories | join: " / " }}{% endif %}</p>
     <{{ h }} class="card__title"><a class="card__link" href="{{ p.url | relative_url }}">{{ p.title }}</a></{{ h }}>
     {%- if p.description %}
     <p class="card__desc">{{ p.description | strip_html | truncate: 160 }}</p>
@@ -26,7 +26,7 @@
     <p class="card__meta">
       <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
       {%- if p.case.rank %}
-      <span class="card__rank">{{ p.case.rank | ordinal }}{% if p.case.teams %} of {{ p.case.teams }}{% endif %}</span>
+      <span class="card__rank">Rank {{ p.case.rank | ordinal }}{% if p.case.teams %} of {{ p.case.teams }} teams{% endif %}</span>
       {%- endif %}
     </p>
   </div>

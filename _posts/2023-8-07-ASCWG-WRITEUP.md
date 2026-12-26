@@ -5,7 +5,8 @@ description: ASCWG WEB WRITEUP
 image: 
   path: /assets/img/blog/ASCWG.jpeg
 date:   2023-08-06 13:49:56 +0300
-categories: [Web, CTFs]
+kind: ctf
+categories: [Web]
 tags: [SQL Injection, SSTI]
 ---
 HI I am Mohammed Ashraf AKA logan0x

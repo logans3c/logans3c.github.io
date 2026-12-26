@@ -4,7 +4,8 @@ description: WEB WRITEUP FOR BLACK HAT QUALS 2024
 image: 
   path: /assets/img/blog/blackhat/wolv_black_hat.jpg
 date:   2024-09-4 13:49:56 +0300
-categories: [Web, CTFs]
+kind: ctf
+categories: [Web]
 tags: [SQL Injection, Prototype Pollution, Arbitrary File Read]
 ---
 Hi I am Mohammed Ashraf AKA logan0x

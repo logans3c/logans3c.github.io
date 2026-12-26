@@ -38,7 +38,7 @@
     {%- endif %}
   </dl>
   {%- if page.tags.size > 0 %}
-  <p class="case__techniques"><span class="case__label">Techniques</span>
+  <p class="case__techniques"><span class="case__label">Tags</span>
     {%- for t in page.tags %}
     <a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ t }}</a>
     {%- endfor %}

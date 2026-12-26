@@ -4,7 +4,8 @@ description: WEB WRITEUP FOR ICMTC CTF
 image: 
   path: /assets/img/blog/icmtc.jpg
 date:   2024-07-28 13:49:56 +0300
-categories: [Web, CTFs]
+kind: ctf
+categories: [Web]
 tags: [ORM Injection, Open Redirect]
 ---
 Hi I am Mohammed Ashraf AKA logan0x

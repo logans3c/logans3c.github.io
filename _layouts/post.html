@@ -9,13 +9,14 @@ scripts:
 {%- assign src = page.image.path | default: page.image -%}
 <article class="post{% if toc.size > 2 %} post--has-toc{% endif %}">
   <header class="post__header">
-    {%- if page.categories.size > 0 %}
+    {%- assign kind = site.data.kinds[page.kind] %}
     <p class="post__kicker">
+      <a href="{{ page.kind | prepend: '/kind/' | append: '/' | relative_url }}">{{ kind.name }}</a>
+      {%- if page.categories.size > 0 %}<span aria-hidden="true"> · </span>{% endif %}
       {%- for c in page.categories %}
       <a href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c }}</a>{% unless forloop.last %}<span aria-hidden="true"> / </span>{% endunless %}
       {%- endfor %}
     </p>
-    {%- endif %}
     <h1 class="post__title">{{ page.title }}</h1>
     {%- if page.description %}
     <p class="post__lede">{{ page.description }}</p>
@@ -58,7 +59,7 @@ scripts:
 
   <footer class="post__footer">
     {%- if page.tags.size > 0 %}
-    <ul class="tag-list" aria-label="Techniques">
+    <ul class="tag-list" aria-label="Tags">
       {%- for t in page.tags %}
       <li><a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ t }}</a></li>
       {%- endfor %}
