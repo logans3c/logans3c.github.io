@@ -27,7 +27,7 @@ const root = siteDir(process.argv[2]);
 const failures = [];
 
 const jsDir = join(root, "assets/js");
-const ownJs = readdirSync(jsDir).filter((f) => f.endsWith(".js"));
+const ownJs = readdirSync(jsDir, { recursive: true }).filter((f) => f.endsWith(".js"));
 const jsKb = ownJs.reduce((sum, f) => sum + gzipSync(readFileSync(join(jsDir, f))).length, 0) / 1024;
 if (jsKb > BUDGET.ownJsKb) failures.push(`our JavaScript is ${jsKb.toFixed(1)} KB gzipped (budget ${BUDGET.ownJsKb} KB)`);
 console.log(`Our JavaScript: ${jsKb.toFixed(1)} KB gzipped in ${ownJs.length} file(s).`);

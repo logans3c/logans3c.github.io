@@ -60,6 +60,9 @@ jobs:
       - name: Accessibility, phone layout and console errors
         run: npm run check:a11y
 
+      - name: Mascot animations
+        run: npm run check:mascots
+
       - name: Speed budgets (Lighthouse)
         run: npm run check:perf
 

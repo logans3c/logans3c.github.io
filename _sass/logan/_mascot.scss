@@ -1,0 +1,30 @@
+// The mascots: inline SVGs animated by assets/js/mascot.js.
+
+.mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+
+  // Eyes glide toward the pointer instead of jumping.
+  [data-part="pupil"],
+  [data-part="eyes"] {
+    transition: transform 220ms var(--ease-out);
+  }
+}
+
+// Parts that grow or shrink must do it around their own middle, not the
+// corner of the drawing (the SVG default).
+.mascot [data-part="ember"],
+.mascot [data-part="smoke"] circle,
+.mascot [data-unflip] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot--hacker,
+.mascot--brawler,
+.mascot--scholar {
+  cursor: pointer;
+}

@@ -250,3 +250,26 @@
 .layout-page .page:has(.mascot-poses) {
   width: min(100% - 2 * var(--s-5), 60rem);
 }
+
+.mascot-stage {
+  margin: var(--s-6) 0 0;
+  padding: var(--s-4);
+  overflow: hidden;
+  border: var(--border) solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+
+  figcaption {
+    margin-top: var(--s-3);
+    color: var(--c-ash);
+    font-size: 0.9rem;
+  }
+}
+
+.mascot-stage + .mascot-stage {
+  margin-top: var(--s-5);
+}
+
+.layout-page .page:has(.mascot-stage) {
+  width: min(100% - 2 * var(--s-5), 60rem);
+}

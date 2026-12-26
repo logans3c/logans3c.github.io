@@ -12,7 +12,8 @@
     "check:a11y": "node tools/check-a11y.mjs _site",
     "check:perf": "node tools/check-perf.mjs _site",
     "screenshots": "node tools/screenshots.mjs _site",
-    "check": "npm run check:contrast && npm run check:links && npm run check:a11y && npm run check:perf"
+    "check": "npm run check:contrast && npm run check:links && npm run check:a11y && npm run check:mascots && npm run check:perf",
+    "check:mascots": "node tools/check-mascots.mjs _site"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

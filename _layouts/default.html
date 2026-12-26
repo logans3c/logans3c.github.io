@@ -26,5 +26,8 @@
   {%- for script in layout.scripts %}
   <script type="module" src="{{ script | relative_url }}"></script>
   {%- endfor %}
+  {%- for script in page.scripts %}
+  <script type="module" src="{{ script | relative_url }}"></script>
+  {%- endfor %}
 </body>
 </html>

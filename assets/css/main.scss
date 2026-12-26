@@ -11,6 +11,7 @@
 @use "logan/code";
 @use "logan/reveal";
 @use "logan/pages";
+@use "logan/mascot";
 
 {% assign theme = site.data.tokens.themes['ink-night'] -%}
 :root {
