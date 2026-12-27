@@ -95,6 +95,13 @@ try {
   await tab.setViewport({ width: 1440, height: 900 });
   // The reader's calendar says January, so it is winter on the hero.
   await tab.evaluateOnNewDocument(fakeDate, "2027-01-15T12:00:00");
+  // The card scratches only run with a mouse. Servers without one (GitHub's)
+  // make headless Chrome report no mouse, so say there is one, as on a desktop.
+  await tab.evaluateOnNewDocument(() => {
+    const real = window.matchMedia.bind(window);
+    const yes = (q) => ({ matches: true, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+    window.matchMedia = (q) => (q.includes("hover: hover") ? yes(q) : real(q));
+  });
 
   // The first page of a visit: the opening scratches, then gone.
   await tab.goto(`${base}/`, { waitUntil: "domcontentloaded" });
