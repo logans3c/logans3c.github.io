@@ -10,21 +10,21 @@
 #                  link    (optional) where a click on the box leads
 #   post_count   true adds a box with the number of posts on the blog
 #
-# The highlights below are placeholders from the writeups until the real ones
-# from the CV are filled in.
+# The highlights come from the CV (December 2026).
 
-line: Security research · Web · Active Directory · CTFs
+line: Offensive security · Web exploitation · Active Directory red teaming · CTFs
 intro: A security research blog about web and Active Directory attacks, CTF writeups and the exploits behind them.
 
 highlights:
-  - value: 4th
-    label: of 434 teams, ASCWG 2025 Qualifiers
-    link: /posts/ASCWG-2025-QUALS-CTF-WEB-WRITEUP/
-  - value: 2
-    label: first bloods, ASCWG 2025 Qualifiers
-    link: /posts/ASCWG-2025-QUALS-CTF-WEB-WRITEUP/
-  - value: 4th
-    label: place, ICMTC 2024 Finals
-    link: /posts/ICMTC-2024-WRITEUP/
+  - value: 3rd
+    label: Arab Security Cyber Wargames Finals 2025
+  - value: 1st
+    label: winner of the IEEE CTF powered by EG-CERT
+  - value: 3rd
+    label: HackTheBox Business CTF 2026 with CTFAE (7th in 2025)
+  - value: CRTE
+    label: Certified Red Team Expert
+  - value: PwnSec
+    label: my team, 42nd worldwide
 
 post_count: true

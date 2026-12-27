@@ -1,9 +1,9 @@
 ---
 title: About
-# the default layout is 'page'
+layout: about
+description: Mohammed Ashraf, also known as Logan0x. Offensive security, web exploitation and Active Directory red teaming.
 icon: fas fa-info-circle
 order: 4
+scripts:
+  - /assets/js/journey.js
 ---
-
-<div align="center">
-  <h1>I am Mohammed Ashraf</h1>

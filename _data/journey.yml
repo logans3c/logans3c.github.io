@@ -1,0 +1,283 @@
+# The road on the About page: one stop per step, oldest first. The pixel map
+# (assets/js/journey.js) draws one place per stop, and the same text is the
+# plain list under the map. Everything here comes from the CV.
+#
+#   id      short name, used in the page address of the stop (#stop-<id>)
+#   year    the year sign it stands under (a number, or "now")
+#   when    the date as people read it
+#   title   what happened
+#   place   (optional) where, or with whom
+#   text    (optional) one or two sentences
+#   points  (optional) a short list
+#   art     the place on the map: school, training, arena, university, club,
+#           office, hideout, trip, tower, castle, lab, stage, home
+#   sign    (optional) the word on the sign, in capitals (letters, digits, space)
+#   banner  (optional) the rank on an arena or hideout banner, like 3RD or 42
+#   medal   (optional) gold, silver or bronze: a trophy on the roof
+#   roof    (optional) the arena's roof color: roof, roof-2, flag, curtain
+#   fanfare (optional) true plays the fanfare when I arrive (every CTF arena
+#           plays it anyway)
+#   look    (optional) how I look from this stop on: school (no beard, a
+#           backpack), university (taller, beard, a laptop), formal, today
+
+profile: >-
+  I started in cybersecurity in mid-2021, while I was still in high school.
+  Today I am an offensive security specialist in web exploitation and Active
+  Directory red teaming, and I hold the Certified Red Team Expert (CRTE). I won
+  the IEEE CTF powered by EG-CERT, reached the finals of the Arab Security Cyber
+  Wargames three years running and placed 3rd there in 2025. I play with
+  PwnSec, and with CTFAE I placed 7th at the HackTheBox Business CTF 2025 and
+  3rd in 2026. I work as a Cyber Security Engineer at CyberTalents, and I
+  graduated in Computer Science from Egypt University of Informatics on a
+  scholarship.
+
+stops:
+  - id: high-school
+    look: school
+    year: 2021
+    when: Mid 2021
+    title: Where it started
+    place: High school
+    text: I started learning cybersecurity in mid-2021, while I was still in high school.
+    art: school
+    sign: SCHOOL
+
+  - id: scholarship
+    year: 2021
+    when: June to September 2021
+    title: Penetration tester scholarship
+    place: Trend Micro and CyberTalents, remote
+    points:
+      - "Network penetration testing: reconnaissance, exploitation and privilege escalation, with Nmap, Metasploit and Armitage."
+      - The OWASP Top 10 and how web vulnerabilities are exploited.
+      - Ranked in the top 5 of the final web security and penetration testing CTF.
+    art: training
+    sign: TRAINING
+
+  - id: egypt-national-ctf
+    year: 2021
+    when: November 2021
+    title: Egypt National Cybersecurity CTF
+    place: By CyberTalents, web exploitation and digital forensics
+    text: 6th place.
+    art: arena
+    sign: EG CTF
+    banner: 6TH
+    roof: roof-2
+
+  - id: black-hat-mea-2022
+    year: 2022
+    when: September 2022
+    title: Black Hat MEA CTF
+    place: Web exploitation
+    text: 32nd place.
+    art: arena
+    sign: BHMEA
+    banner: 32ND
+    roof: curtain
+
+  - id: university
+    look: university
+    year: 2022
+    when: September 2022
+    title: University, on a scholarship
+    place: Egypt University of Informatics, New Administrative Capital
+    text: I started Computer Science with a cybersecurity specialization, as a scholarship student.
+    points:
+      - "Courses included data structures and algorithms, operating systems, computer security, computer networks, cryptology and number theory, and machine learning."
+    art: university
+    sign: EUI
+
+  - id: security-club
+    year: 2023
+    when: January 2023
+    title: Founded the Cyber Security Club
+    place: Egypt University of Informatics, founder and instructor until July 2026
+    points:
+      - Ran meetings, workshops and guest lectures on security.
+      - Organized CTF competitions and ethical hacking challenges.
+      - Built partnerships with local companies for internships.
+      - Mentored members across different security tracks.
+    art: club
+    sign: CLUB
+
+  - id: nile-ict
+    year: 2023
+    when: April to August 2023
+    title: Penetration tester intern
+    place: Nile ICT, Maadi, Cairo
+    points:
+      - Solved HackTheBox and TryHackMe machines, focusing on buffer overflows and privilege escalation.
+      - "Tested web applications: 2FA bypass, XSS, IDOR, SQL injection and prototype pollution."
+    art: office
+    sign: NILE ICT
+
+  - id: ascwg-2023
+    year: 2023
+    when: September 2023
+    title: Arab Security Cyber Wargames Finals
+    place: The largest CTF in the Arab region
+    text: 6th place in the finals.
+    art: arena
+    sign: ASCWG
+    banner: 6TH
+    roof: roof
+
+  - id: ieee-ctf
+    year: 2023
+    when: 19 September 2023
+    title: Winner of the IEEE CTF
+    place: Powered by EG-CERT
+    text: 1st place.
+    art: arena
+    sign: IEEE
+    banner: 1ST
+    medal: gold
+    roof: roof-2
+
+  - id: pwnsec
+    fanfare: true
+    year: 2024
+    when: "2024"
+    title: Joined PwnSec
+    place: A CTF team ranked 42nd worldwide
+    text: I joined PwnSec in 2024 and still play with them.
+    art: hideout
+    sign: PWNSEC
+    banner: "42"
+
+  - id: ascwg-2024
+    year: 2024
+    when: September 2024
+    title: Arab Security Cyber Wargames Finals
+    place: The largest CTF in the Arab region
+    text: 7th place, my second finals in a row.
+    art: arena
+    sign: ASCWG
+    banner: 7TH
+    roof: roof
+
+  - id: kaspersky-finals
+    year: 2025
+    when: March 2025
+    title: Kaspersky CTF Finals in Thailand
+    place: With PwnSec
+    text: We reached the finals and played them in Thailand.
+    art: trip
+    sign: THAILAND
+
+  - id: cybertalents
+    year: 2025
+    when: June 2025 to today
+    title: Cyber Security Engineer
+    place: CyberTalents
+    points:
+      - Designed more than 100 labs and CTF scenarios for students, professionals and enterprise training programs.
+      - Built original labs across web, forensics, OSINT, machines and GRC, including AI labs on LLM hacking.
+      - Containerized every lab with Docker, and help run the cloud that hosts them for more than 100,000 players.
+      - Wrote the write-ups and documentation for every scenario.
+    art: tower
+    sign: CYBERTALENTS
+
+  - id: htb-business-2025
+    year: 2025
+    when: June 2025
+    title: HackTheBox Business CTF 2025
+    place: Operation Blackout, with CTFAE
+    text: 7th place, ahead of big international companies including Microsoft.
+    art: arena
+    sign: HTB
+    banner: 7TH
+    roof: flag
+
+  - id: ascwg-2025
+    year: 2025
+    when: September 2025
+    title: Arab Security Cyber Wargames Finals
+    place: The largest CTF in the Arab region
+    text: 3rd place, my third finals in a row.
+    art: arena
+    sign: ASCWG
+    banner: 3RD
+    medal: bronze
+    roof: roof
+
+  - id: crte
+    year: 2026
+    when: 29 April 2026
+    title: Certified Red Team Expert (CRTE)
+    place: Altered Security
+    points:
+      - Active Directory red teaming and adversary simulation.
+      - Kerberos abuse, delegation attacks, lateral movement and persistence.
+      - Full attack chains, from credential abuse to taking over the domain.
+    art: castle
+    sign: CRTE
+
+  - id: htb-business-2026
+    year: 2026
+    when: "2026"
+    title: HackTheBox Business CTF 2026
+    place: With CTFAE
+    text: 3rd place.
+    art: arena
+    sign: HTB
+    banner: 3RD
+    medal: bronze
+    roof: flag
+
+  - id: graduation-project
+    year: 2026
+    when: "2026"
+    title: Graduation project
+    place: A multi-agent penetration testing framework, in Python with LangGraph and FastAPI
+    points:
+      - "A master agent hands the work to web, mobile, network and forensics agents. Each one plans the attack and directs specialist agents: SQL injection, XSS, IDOR, SSRF, XXE, Android analysis."
+      - Scope enforcement and sandboxing keep every tool inside the target.
+      - It defends against prompt injection hidden in the target's content, and keeps an audit trail of every agent decision.
+      - A FastAPI backend streams the agents' work live to a web app and a command line.
+    art: lab
+    sign: AI LAB
+
+  - id: graduated
+    fanfare: true
+    look: formal
+    year: 2026
+    when: "2026"
+    title: Graduated
+    place: Egypt University of Informatics
+    text: I graduated in Computer Science with a cybersecurity specialization, on a scholarship.
+    art: stage
+
+  - id: today
+    look: today
+    year: now
+    when: Today
+    title: Where I am now
+    text: I work as an offensive security specialist in web exploitation and Active Directory red teaming, play CTFs with PwnSec and CTFAE, and write about it here.
+    art: home
+    sign: LOGAN0X
+
+projects:
+  - name: Simple Data Structures
+    tools: C++
+    text: "Simple implementations of the fundamental data structures, as a learning resource: stack, queue, linked list, binary tree and binary search tree, array and max heap."
+  - name: Chatbot as a Service
+    tools: Scala
+    text: A chatbot service that recognizes what the user wants with TF-IDF text classification, keeps sessions, answers from JSON configuration and fetches live content from external APIs.
+
+skills:
+  - name: Offensive security
+    text: Web application penetration testing, Active Directory red teaming, network penetration testing
+  - name: Active Directory
+    text: Kerberos abuse, delegation attacks, lateral movement, persistence, domain privilege escalation
+  - name: AI and LLM security
+    text: Prompt injection, agentic pipeline security, LangGraph, FastAPI
+  - name: Cloud and IAM
+    text: Cloud security fundamentals, IAM basics, access control
+  - name: Programming
+    text: Python, C++, PHP, JavaScript, Scala
+  - name: Infrastructure
+    text: Linux administration, cloud deployment, containers
+  - name: Malware analysis
+    text: Fundamentals of malware analysis and reverse engineering

@@ -1,0 +1,426 @@
+// The About page: the pixel map of my road (assets/js/journey.js), the card
+// of the place I am at, the plain list, projects and skills.
+
+.journey {
+  // The map is wider than the reading column; the list keeps the column.
+  --wide: min(100vw - 2 * var(--s-5), 72rem);
+  width: var(--wide);
+  margin-block: var(--s-7);
+  margin-inline: calc((100% - var(--wide)) / 2);
+}
+
+.journey__help {
+  margin: 0 0 var(--s-3);
+  color: var(--c-ash);
+  font-size: 0.95rem;
+}
+
+.journey__frame {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border: var(--border) solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-on-yellow);
+  line-height: 0;
+
+  &:focus-visible {
+    outline: 3px solid var(--c-ochre);
+    outline-offset: 3px;
+  }
+}
+
+.journey__canvas {
+  display: block;
+  cursor: pointer;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+// The dots under the map: one per place, the year under the first of each year.
+.journey__controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--s-3);
+  align-items: start;
+  margin-top: var(--s-3);
+}
+
+.journey__step {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: var(--border) solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+  color: var(--c-bone);
+  font-size: 1.2rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--c-ochre);
+    color: var(--c-ochre);
+  }
+}
+
+.journey__stops {
+  display: flex;
+  margin: 0;
+  padding: 0 0 1.3rem;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  // a line joining the dots, like the road
+  li + li::before {
+    position: absolute;
+    top: 1.375rem;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--c-line);
+    content: "";
+  }
+
+  li.is-year + li::before,
+  li.is-year::before {
+    background: var(--c-steel);
+  }
+
+  button {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      width: 0.7rem;
+      height: 0.7rem;
+      margin: auto;
+      border: 2px solid var(--c-steel);
+      background: var(--c-ink);
+      transform: rotate(45deg);
+      content: "";
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      border-color: var(--c-ochre);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--c-ochre);
+      outline-offset: -4px;
+    }
+
+    &[aria-current="step"]::before {
+      border-color: var(--c-ochre);
+      background: var(--c-ochre);
+      transform: rotate(45deg) scale(1.35);
+    }
+  }
+
+  // the year, under the first place of each year, outside the layout
+  span {
+    position: absolute;
+    top: 2.6rem;
+    white-space: nowrap;
+    color: var(--c-steel);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  // Twenty dots are too small to tap on a phone: there the line between
+  // the arrows says where I am instead (tapping the map still works).
+  @media (max-width: 40rem) {
+    display: none;
+  }
+}
+
+.journey__where {
+  display: none;
+  margin: 0;
+  align-self: center;
+  color: var(--c-ash);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+
+  @media (max-width: 40rem) {
+    display: block;
+  }
+}
+
+// The card of the place I am at.
+.journey__card {
+  min-height: 13rem;
+  margin-top: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border: var(--border) solid var(--c-line);
+  border-left: 6px solid var(--c-ochre);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+
+  ul {
+    margin: var(--s-2) 0 0;
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: var(--s-1);
+  }
+}
+
+.journey__count {
+  float: right;
+  margin: 0;
+  color: var(--c-steel);
+  font-size: 0.8rem;
+}
+
+.journey-stop__when {
+  margin: 0;
+  color: var(--c-ochre);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journey-stop__title {
+  margin: var(--s-1) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.journey-stop__place {
+  margin: var(--s-1) 0 var(--s-2);
+  color: var(--c-ash);
+}
+
+.journey-stop p:not([class]) {
+  margin: var(--s-2) 0 0;
+}
+
+// The same road as a list (open when there is no map).
+.journey__all {
+  max-width: var(--measure);
+  margin-top: var(--s-5);
+
+  > summary {
+    color: var(--c-ash);
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.journey__list {
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    padding: 0 0 var(--s-5) var(--s-5);
+    border-left: 2px solid var(--c-line);
+
+    &::before {
+      position: absolute;
+      top: 0.35rem;
+      left: -0.45rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      border: 2px solid var(--c-ochre);
+      background: var(--c-ink);
+      transform: rotate(45deg);
+      content: "";
+    }
+  }
+
+  ul {
+    margin: var(--s-2) 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .journey-stop__title {
+    font-size: 1.35rem;
+  }
+}
+
+// Projects, skills, links.
+.about-more {
+  margin-block: var(--s-7);
+}
+
+.about-list {
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: var(--s-4);
+  }
+
+  p {
+    margin: var(--s-1) 0 0;
+  }
+}
+
+.about-list__tools {
+  color: var(--c-steel);
+  font-size: 0.85rem;
+}
+
+.about-skills {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: var(--s-4);
+
+    @media (max-width: 40rem) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--c-ash);
+  }
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4);
+  font-weight: 600;
+}
+
+// The speaker in the corner of the map: off at first, remembered.
+.journey__frame {
+  position: relative;
+}
+
+.journey__sound {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 2px solid var(--c-on-yellow);
+  border-radius: var(--radius);
+  background: var(--c-yellow);
+  color: var(--c-on-yellow);
+  cursor: pointer;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .journey__speaker {
+    fill: currentColor;
+  }
+
+  .journey__waves {
+    display: none;
+  }
+
+  &[aria-pressed="true"] {
+    .journey__waves {
+      display: inline;
+    }
+
+    .journey__mute {
+      display: none;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--c-yellow-shade);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--c-ochre);
+    outline-offset: 2px;
+  }
+}
+
+// The CV download under the page title.
+.about-cv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  margin: var(--s-5) 0 0;
+
+  span {
+    color: var(--c-steel);
+    font-size: 0.85rem;
+  }
+}
+
+.about-cv__link {
+  display: inline-flex;
+  gap: var(--s-2);
+  align-items: center;
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--c-on-yellow);
+  border-radius: var(--radius);
+  background: var(--c-yellow);
+  color: var(--c-on-yellow);
+  font-weight: 700;
+  text-decoration: none;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--c-yellow-shade);
+    color: var(--c-on-yellow);
+  }
+}
