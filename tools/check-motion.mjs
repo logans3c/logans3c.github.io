@@ -132,9 +132,17 @@ try {
     const r = c.getBoundingClientRect();
     return { x: r.x, y: r.y, w: r.width, h: r.height };
   });
-  await tab.mouse.move(card.x + 60, card.y + 60);
-  await tab.mouse.move(card.x + card.w - 60, card.y + card.h - 60, { steps: 4 });
-  if (!(await tab.evaluate(() => document.querySelectorAll(".scratches .scratch").length))) failures.push("home: no scratch when the mouse swipes across a card");
+  // A fast swipe: few, far apart moves, so even a slow machine (GitHub's) reports a fast mouse.
+  // Tried a few times, in both directions, because a busy machine can delay one move.
+  let scratched = 0;
+  for (let i = 0; i < 4 && !scratched; i++) {
+    const [a, b] = i % 2 ? [card.w - 60, 60] : [60, card.w - 60];
+    await tab.mouse.move(card.x + a, card.y + card.h / 2);
+    await tab.mouse.move(card.x + b, card.y + card.h / 2, { steps: 2 });
+    scratched = await tab.evaluate(() => document.querySelectorAll(".scratches .scratch").length);
+    if (!scratched) await wait(320);
+  }
+  if (!scratched) failures.push("home: no scratch when the mouse swipes across a card");
   judge(await running(tab), "card scratch");
   await tab.mouse.move(card.x + card.w / 2, card.y - 40, { steps: 2 });
   await wait(1700);
