@@ -1,0 +1,125 @@
+// Task 22: the living hero panel. In winter snow falls slowly in two layers
+// (the near one bigger and faster), and every few seconds a breath of cold air drifts
+// in from the right edge, as if someone stood just outside the panel. Pure
+// CSS that only moves and fades; assets/js/claws/hero.js pauses it when the
+// panel is off screen or the tab is hidden. With reduced motion it is gone.
+
+.hero__snow,
+.hero__breath {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  // Not part of the first paint (so the page shows as fast as before): the
+  // script switches them on once the page has loaded, and they fade in.
+  display: none;
+}
+
+// The breath all year; the snow only in winter (December to February, by
+// the reader's calendar: assets/js/claws/hero.js adds is-winter).
+.hero.is-live .hero__breath {
+  display: block;
+}
+
+.hero.is-live.is-winter .hero__snow {
+  display: block;
+  animation: snow-in 1.2s ease-out both;
+}
+
+@keyframes snow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Each layer is a little bigger than the panel and moves by whole tiles, so
+// the loop has no visible jump.
+.hero__snow i {
+  position: absolute;
+  background-repeat: repeat;
+  will-change: transform;
+  animation: snow-fall var(--t) linear infinite;
+}
+
+.hero__snow-far {
+  top: -540px;
+  left: -180px;
+  width: calc(100% + 360px);
+  height: calc(100% + 540px);
+  background-image: var(--snow-far);
+  background-size: 180px 180px;
+  --t: 34s;
+  --fall: translate3d(-180px, 540px, 0);
+}
+
+.hero__snow-near {
+  top: -720px;
+  left: -240px;
+  width: calc(100% + 480px);
+  height: calc(100% + 720px);
+  background-image: var(--snow-near);
+  background-size: 240px 240px;
+  --t: 21s;
+  --fall: translate3d(-240px, 720px, 0);
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: var(--fall);
+  }
+}
+
+.hero__breath i {
+  position: absolute;
+  top: 26%;
+  right: -4rem;
+  width: 14rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(from var(--c-snow) r g b / 0.55), rgb(from var(--c-snow) r g b / 0));
+  opacity: 0;
+  animation: breath 5.2s cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
+
+  &:nth-child(2) {
+    width: 10rem;
+    height: 5rem;
+    animation-delay: 0.35s;
+  }
+}
+
+@keyframes breath {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.35);
+  }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  45% {
+    opacity: 0;
+    transform: translate(-9rem, -2.5rem) scale(1.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-9rem, -2.5rem) scale(1.25);
+  }
+}
+
+.hero.is-still .hero__snow i,
+.hero.is-still .hero__breath i {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-live .hero__snow,
+  .hero.is-live .hero__breath {
+    display: none;
+  }
+}

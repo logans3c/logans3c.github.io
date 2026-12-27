@@ -1,9 +1,14 @@
 ---
 layout: default
+scripts:
+  - /assets/js/claws/hero.js
+  - /assets/js/claws/scratch.js
 ---
 {%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__panel">
+    <div class="hero__snow" aria-hidden="true"><i class="hero__snow-far"></i><i class="hero__snow-near"></i></div>
+    <div class="hero__breath" aria-hidden="true"><i></i><i></i></div>
     <div class="hero__text">
       {%- assign hero = site.data.hero %}
       <p class="hero__kicker">{{ hero.line }}</p>

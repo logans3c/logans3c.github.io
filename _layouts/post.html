@@ -2,11 +2,14 @@
 layout: default
 scripts:
   - /assets/js/post.js
+  - /assets/js/claws/progress.js
+  - /assets/js/claws/ink.js
 ---
 {%- assign toc = content | toc_items -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
 {%- assign src = page.image.path | default: page.image -%}
+<div class="read-claws" aria-hidden="true"><i></i><i></i><i></i></div>
 <article class="post{% if toc.size > 2 %} post--has-toc{% endif %}">
   <header class="post__header">
     {%- assign kind = site.data.kinds[page.kind] %}

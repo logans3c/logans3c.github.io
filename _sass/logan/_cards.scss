@@ -9,7 +9,7 @@
   border: var(--border) solid var(--c-line);
   border-radius: var(--radius);
   background: var(--c-coat);
-  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  transition: transform 160ms var(--ease-out);   // only transform moves; the border color changes at once
 
   &:hover,
   &:focus-within {

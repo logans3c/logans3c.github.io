@@ -63,6 +63,9 @@ jobs:
       - name: Mascot animations
         run: npm run check:mascots
 
+      - name: Claw effects (motion, flashing, reduce motion, smoothness)
+        run: npm run check:motion
+
       - name: Speed budgets (Lighthouse)
         run: npm run check:perf
 

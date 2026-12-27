@@ -1,0 +1,91 @@
+// Task 18: the claw page transition. CSS only: cross-document View
+// Transitions animate from one real page to the next (the link still loads
+// the page normally, nothing waits for the animation). Browsers without them,
+// and readers who ask for reduced motion, simply get the next page.
+//
+// The old page fades and sinks away while three steel claw cuts sweep across
+// the screen and the new page fades in under them. Everything is over in
+// 360 ms (under the 400 ms budget) and only moves or fades: no flash.
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 260ms 100ms var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// The claws: an element of every page (in _layouts/default.html) that is only
+// shown while a transition runs, and has its own snapshot above both pages.
+.claw-cut {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  view-transition-name: claw-cut;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: var(--c-steel);
+  }
+
+  path:nth-child(2) {
+    fill: var(--c-bone);
+  }
+}
+
+:root:active-view-transition .claw-cut {
+  display: block;
+}
+
+::view-transition-group(claw-cut) {
+  animation-duration: 360ms;
+}
+
+::view-transition-new(claw-cut) {
+  animation: claw-sweep 360ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes claw-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(14%, -22%) scale(1.04);
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-10%, 16%);
+  }
+}

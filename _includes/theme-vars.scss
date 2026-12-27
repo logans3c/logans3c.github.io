@@ -9,6 +9,10 @@
 {%- for d in dots %}{% assign p = d | split: ":" %}{% assign key = p[0] %}{% assign hex = theme.color[key] | remove: "#" %}
   --dots-{{ p[0] }}: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='{{ p[1] }}' height='{{ p[1] }}'%3E%3Ccircle cx='{{ p[1] | divided_by: 2.0 }}' cy='{{ p[1] | divided_by: 2.0 }}' r='{{ p[2] }}' fill='%23{{ hex }}'/%3E%3C/svg%3E");
 {%- endfor %}
+{%- comment %} Snow tiles for the hero panel (_sass/logan/_snow.scss): a few flakes in one repeated tile per layer. {% endcomment %}
+{%- assign snow = theme.color.snow | remove: "#" %}{% assign edge = theme.color.on-yellow | remove: "#" %}
+  --snow-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='%23{{ snow }}' stroke='%23{{ edge }}' stroke-opacity='.35' stroke-width='.8'%3E%3Ccircle cx='22' cy='30' r='3.2'/%3E%3Ccircle cx='131' cy='12' r='2.4'/%3E%3Ccircle cx='205' cy='64' r='3'/%3E%3Ccircle cx='78' cy='97' r='2.6'/%3E%3Ccircle cx='168' cy='139' r='3.4'/%3E%3Ccircle cx='38' cy='171' r='2.4'/%3E%3Ccircle cx='112' cy='205' r='3'/%3E%3Ccircle cx='219' cy='221' r='2.2'/%3E%3C/svg%3E");
+  --snow-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='%23{{ snow }}' fill-opacity='.8'%3E%3Ccircle cx='14' cy='18' r='1.5'/%3E%3Ccircle cx='70' cy='44' r='1.2'/%3E%3Ccircle cx='131' cy='9' r='1.6'/%3E%3Ccircle cx='161' cy='72' r='1.2'/%3E%3Ccircle cx='101' cy='101' r='1.5'/%3E%3Ccircle cx='29' cy='93' r='1.1'/%3E%3Ccircle cx='57' cy='149' r='1.6'/%3E%3Ccircle cx='147' cy='141' r='1.2'/%3E%3Ccircle cx='108' cy='170' r='1'/%3E%3C/svg%3E");
 {%- for c in theme.code %}
   --code-{{ c[0] }}: {{ c[1] }};
 {%- endfor %}

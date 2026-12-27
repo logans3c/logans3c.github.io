@@ -1,0 +1,70 @@
+// Task 19: the claw reading progress. Three thin steel claws grow across the
+// bottom of the screen as the post is read (the middle one a little ahead, like
+// real claws). The browser drives them from the scroll position
+// (scroll-driven animations); assets/js/claws/progress.js does the same where
+// that is missing. They only move, never flash, and stay still when the page
+// does not scroll, so they also run with reduced motion.
+
+.read-claws {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom, 0);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 11px;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--c-steel) 35%, var(--c-bone));
+    // A pointed tip at the front of each claw.
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+    transform: translateX(-100%);
+    will-change: transform;
+  }
+
+  i:nth-child(1) {
+    top: 1px;
+    --lag: -2.5%;
+  }
+
+  i:nth-child(2) {
+    top: 5px;
+    --lag: 0%;
+  }
+
+  i:nth-child(3) {
+    top: 9px;
+    --lag: -4%;
+  }
+}
+
+@keyframes read-claws {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(var(--lag));
+  }
+}
+
+@supports (animation-timeline: view()) {
+  :root {
+    timeline-scope: --post;
+  }
+
+  .post__body {
+    view-timeline: --post block;
+  }
+
+  .read-claws i {
+    animation: read-claws linear both;
+    animation-timeline: --post;
+    animation-range: contain 0% contain 100%;
+  }
+}

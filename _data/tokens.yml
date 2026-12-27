@@ -25,6 +25,7 @@ themes:
       yellow-shade: "#B98320" # darker yellow for dots and edges
       on-yellow: "#120E0A"  # ink printed on yellow
       on-yellow-soft: "#3B2A0E" # softer ink on yellow
+      snow: "#FFFDF6"       # falling snow and cold breath on the hero panel
     code:
       text: "#E4DACB"
       comment: "#9B9187"
@@ -57,6 +58,7 @@ themes:
       yellow-shade: "#B98320" # darker yellow for dots and edges
       on-yellow: "#120E0A"  # ink printed on yellow
       on-yellow-soft: "#3B2A0E" # softer ink on yellow
+      snow: "#FFFDF6"       # falling snow and cold breath on the hero panel
     code:
       text: "#2A241F"
       comment: "#6A6055"

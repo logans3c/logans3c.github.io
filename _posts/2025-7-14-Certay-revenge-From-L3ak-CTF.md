@@ -214,4 +214,5 @@ if (isset($_GET['msg']) && isset($_GET['hash']) && isset($_GET['key'])) {
 http://server/dashboard.php?msg=test&key[]=&hash=2HB5iFgiP0Vk00CxA%2FZSew%3D%3D
 ```
 
-![Getting the Flag](</assets/img/blog/attachments-certay/Screenshot 2025-07-14 161837.webp>)
+> [!flag]- The flag
+> ![The dashboard shows the secret files note with the L3AK flag](</assets/img/blog/attachments-certay/Screenshot 2025-07-14 161837.webp>)

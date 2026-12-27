@@ -1,0 +1,131 @@
+// Claw swipes drawn by assets/js/claws/slash.js: each blade grows from where
+// the claw went in, then the swipe heals (fades and narrows). Used by the
+// opening of a visit (the claws cut the page out of black ink) and by the
+// throws across the hero panel.
+// Only transform and opacity move.
+
+.slash path {
+  transform-box: fill-box;
+  animation: slash-in 170ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes slash-in {
+  from {
+    transform: scale(0);
+  }
+}
+
+.slash.is-healing path {
+  transform-origin: center !important;
+  animation: slash-heal 700ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes slash-heal {
+  to {
+    opacity: 0;
+    transform: scale(0.92, 0.2);
+  }
+}
+
+// The opening of a visit (assets/js/claws/intro.js): black ink over the
+// whole page from the first paint (only when the head script marked the page
+// with .intro), which the claws cut open. If the script never runs, the ink
+// fades away on its own after 3.5 s. It never takes clicks.
+.claw-veil {
+  display: none;
+}
+
+.intro .claw-veil {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+  background: var(--c-on-yellow);
+  animation: claw-veil-safety 400ms 3.5s both;
+
+  // Once the script has drawn the cut-out ink, the plain cover goes.
+  &.is-cutting {
+    background: none;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slash path {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+}
+
+@keyframes claw-veil-safety {
+  to {
+    opacity: 0;
+  }
+}
+
+// Mask shapes: black punches the cut out of the layer (a mask value, not a
+// color of the page).
+.claw-veil__holes path {
+  fill: black;
+}
+
+.claw-veil__paper {
+  fill: var(--c-on-yellow);
+}
+
+.claw-veil__dot {
+  fill: var(--c-coat-raised);
+}
+
+// The shadow the torn edge throws onto the page, seen inside each cut.
+.claw-veil__shadow {
+  fill: var(--c-on-yellow);
+  opacity: 0.72;
+}
+
+// The lit steel rim along every cut.
+.claw-veil__rims path {
+  fill: none;
+  stroke: var(--c-steel);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.claw-veil__rims .slash path:nth-child(2) {
+  stroke: var(--c-bone);
+}
+
+// The swipes on the hero panel: ink cuts in the yellow paper, under the text.
+.hero__swipes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+
+  path {
+    fill: var(--c-on-yellow);
+  }
+
+  // A throw: the cut races across the whole cover in about a quarter second.
+  .slash path {
+    animation-duration: 260ms;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .slash.is-healing path {
+    animation-duration: 700ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .claw-veil,
+  .hero__swipes {
+    display: none;
+  }
+}

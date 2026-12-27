@@ -14,6 +14,13 @@
 @use "logan/mascot";
 @use "logan/search";
 @use "logan/graph";
+// Part 4, the claws: each effect in its own file, any of them can be removed.
+@use "logan/transition";
+@use "logan/progress";
+@use "logan/ink";
+@use "logan/scratch";
+@use "logan/snow";
+@use "logan/slash";
 
 {%- comment -%}
   Reading modes: Ink Night (dark) is the default; Comic Paper (light) is used

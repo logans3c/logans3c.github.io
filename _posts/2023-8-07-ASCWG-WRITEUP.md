@@ -103,7 +103,8 @@ i just used  [basic technique](https://portswigger.net/support/sql-injection-byp
 
 so let’s craft the final payload :
 
-![result_1.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/result_1.webp)
+> [!flag]- The final payload and the flag
+> ![Burp Suite: the login request with the SQL injection payload, and the ASCWG flag in the response](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/result_1.webp)
 
 BINGOOOOOO WE GET OUR FLAG !!!!!!!!!!!!
 
@@ -249,7 +250,8 @@ again , after time a good idea get into my mind and it was why not to copy the `
 
 Let’s try to access the flag :
 
-![Screenshot (319).png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(319).webp)
+> [!flag]- The flag
+> ![Page source of the copied flag file, showing the ASCWG flag](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/Screenshot_(319).webp)
 
 WE GOT IT !!!!!!!!!!!!!!!!!!!
 
@@ -377,4 +379,5 @@ but there is a filter so i can not get the response i want
 
 so i just tried to make a url encoding the \{\{config\}\} as a first try and woooow i got the flag.
 
-![flag.png](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/flag.webp)
+> [!flag]- The flag
+> ![The config dump in the response, with the ASCWG flag highlighted](/assets/img/blog/BLOG%2034a686eb96fd436bb80286dfa0e092a3/flag.webp)
