@@ -1,11 +1,16 @@
 ---
 layout: post
 title:  "Introductory Networking WriteUp – TryHackMe"
+short_title: "Introductory Networking"
 description: this article is a writeup for room1 in intro to network category
 date:   2021-07-20 13:49:56 +0300
 kind: lab
 categories: [Networking]
 tags: [OSI Model, TCP/IP]
+details:
+  platform: TryHackMe
+  lab: Introductory Networking
+  link: https://tryhackme.com/room/introtonetworking
 ---
 
 

@@ -1,0 +1,30 @@
+# The yellow panel at the top of the home page. Change anything here and the
+# home page follows; the design does not need to be touched.
+#
+#   line         the small line above your name (what you do)
+#   intro        the sentence under your name
+#   highlights   the boxes under it, in this order. Each one has:
+#                  value   the big part: a rank, a number, a short word
+#                  label   what it means, in plain words (needed: a value
+#                          without a label means nothing to a visitor)
+#                  link    (optional) where a click on the box leads
+#   post_count   true adds a box with the number of posts on the blog
+#
+# The highlights below are placeholders from the writeups until the real ones
+# from the CV are filled in.
+
+line: Security research · Web · Active Directory · CTFs
+intro: A security research blog about web and Active Directory attacks, CTF writeups and the exploits behind them.
+
+highlights:
+  - value: 4th
+    label: of 434 teams, ASCWG 2025 Qualifiers
+    link: /posts/ASCWG-2025-QUALS-CTF-WEB-WRITEUP/
+  - value: 2
+    label: first bloods, ASCWG 2025 Qualifiers
+    link: /posts/ASCWG-2025-QUALS-CTF-WEB-WRITEUP/
+  - value: 4th
+    label: place, ICMTC 2024 Finals
+    link: /posts/ICMTC-2024-WRITEUP/
+
+post_count: true

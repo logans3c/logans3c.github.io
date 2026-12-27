@@ -1,0 +1,40 @@
+{%- comment -%}
+  The graph of posts, categories and tags (drawn by assets/js/graph.js).
+  Parameters: posts (the posts to show), current (optional: the category or
+  tag whose page this is, drawn larger). The posts' data is written into the
+  page as JSON; without JavaScript the graph stays hidden and the plain lists
+  on the page do the job. The graph is hidden from screen readers for the
+  same reason: the lists hold the same links.
+{%- endcomment -%}
+{%- assign gposts = include.posts | where_exp: "p", "p.hidden != true" -%}
+<figure class="graph" data-graph hidden aria-hidden="true"{% if include.current %} data-current="{{ include.current | escape }}"{% endif %}>
+  <div class="graph__bar">
+    <p class="graph__title">Graph</p>
+    <div class="graph__tools">
+      <button type="button" data-zoom="1.25" tabindex="-1" title="Zoom in">+</button>
+      <button type="button" data-zoom="0.8" tabindex="-1" title="Zoom out">&minus;</button>
+      <button type="button" data-zoom="0" tabindex="-1" title="Fit everything in view"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="1.5"/></svg></button>
+      <button type="button" data-reset tabindex="-1" title="Put every dot back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v2.5h2.5"/></svg></button>
+      <button type="button" data-full tabindex="-1" title="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="graph__open" d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/><path class="graph__close" d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg></button>
+    </div>
+    <p class="graph__help">Hover or tap a dot to see its links, click it (or tap it again) to open it. Drag a dot to put it anywhere (its links swing along), drag the background to look around.</p>
+  </div>
+  <div class="graph__stage"></div>
+  <figcaption class="graph__legend">
+    {%- for kind in site.data.kinds %}
+    {%- assign n = gposts | where: "kind", kind[0] | size %}
+    {%- if n > 0 %}
+    <span><i style="--dot: var(--c-{{ kind[1].color }})"></i>{{ kind[1].plural }}</span>
+    {%- endif %}
+    {%- endfor %}
+    <span><i class="graph__key-category"></i>Categories</span>
+    <span><i class="graph__key-tag"></i>Tags</span>
+  </figcaption>
+  <script type="application/json">[
+    {%- for p in gposts %}
+    {"t":{{ p.short_title | default: p.title | jsonify }},"f":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":{{ site.data.kinds[p.kind].color | jsonify }},
+     "c":[{% for c in p.categories %}[{{ c | jsonify }},{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %}],
+     "g":[{% for g in p.tags %}[{{ g | jsonify }},{{ g | slugify | prepend: '/tags/' | append: '/' | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]</script>
+</figure>

@@ -12,19 +12,26 @@
 @use "logan/reveal";
 @use "logan/pages";
 @use "logan/mascot";
+@use "logan/search";
+@use "logan/graph";
 
-{% assign theme = site.data.tokens.themes['ink-night'] -%}
+{%- comment -%}
+  Reading modes: Ink Night (dark) is the default; Comic Paper (light) is used
+  when the reader picks it (data-mode on <html>, set by assets/js/look.js) or
+  when the system prefers light and the reader did not pick dark.
+{%- endcomment -%}
+{%- capture vars_ink -%}{% include theme-vars.scss theme='ink-night' %}{%- endcapture -%}
+{%- capture vars_paper -%}{% include theme-vars.scss theme='comic-paper' %}{%- endcapture -%}
 :root {
-  color-scheme: {{ theme.scheme }};
-{%- for c in theme.color %}
-  --c-{{ c[0] }}: {{ c[1] }};
-{%- endfor %}
-{%- comment %} Halftone dot tiles: one small SVG painted once and repeated, much cheaper than CSS gradients. {% endcomment %}
-{%- assign dots = "yellow-shade:11:1.7,coat-raised:10:1.5" | split: "," %}
-{%- for d in dots %}{% assign p = d | split: ":" %}{% assign key = p[0] %}{% assign hex = theme.color[key] | remove: "#" %}
-  --dots-{{ p[0] }}: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='{{ p[1] }}' height='{{ p[1] }}'%3E%3Ccircle cx='{{ p[1] | divided_by: 2.0 }}' cy='{{ p[1] | divided_by: 2.0 }}' r='{{ p[2] }}' fill='%23{{ hex }}'/%3E%3C/svg%3E");
-{%- endfor %}
-{%- for c in theme.code %}
-  --code-{{ c[0] }}: {{ c[1] }};
-{%- endfor %}
+{{ vars_ink }}
+}
+
+:root[data-mode="light"] {
+{{ vars_paper }}
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-mode="dark"]) {
+{{ vars_paper }}
+  }
 }

@@ -1,11 +1,15 @@
 ---
 layout: post
 title:  "Investigating Windows"
+short_title: "Investigating Windows"
 description: Youtube Video of Investigating Windows room 
 date:   2021-01-20 13:49:56 +0300
 kind: lab
 categories: [Windows]
 tags: [Digital Forensics]
+details:
+  platform: TryHackMe
+  lab: Investigating Windows
 ---
 
 

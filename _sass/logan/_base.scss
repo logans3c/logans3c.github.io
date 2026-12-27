@@ -38,6 +38,20 @@ html {
   }
 }
 
+// The chosen background picture (_data/background.yml), fixed behind the
+// page, under a layer of the page color so text stays comfortable to read.
+body.has-bg::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgb(from var(--c-ink) r g b / var(--bg-cover)), rgb(from var(--c-ink) r g b / var(--bg-cover))), var(--bg) center / cover no-repeat;
+  content: "";
+}
+
+body.has-bg {
+  isolation: isolate;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

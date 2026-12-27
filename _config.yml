@@ -20,7 +20,7 @@ timezone:
 
 title: Logan0x # the main title
 
-tagline: Web Security, CTFs # it will display as the sub-title
+tagline: "Security research: web, Active Directory, CTFs" # the browser tab and search results of the home page
 
 description: >- # used by seo meta and the atom feed
   Cyber Security Blog of Logan0x, The Blog Focuses on Web Application Security, Bug Bounty, CTF, and More.

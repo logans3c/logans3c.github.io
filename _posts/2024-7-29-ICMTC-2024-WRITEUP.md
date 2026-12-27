@@ -1,5 +1,6 @@
 ---
 title:  "ICMTC 2024 FINALS WEB CHALLENGES WRITEUP"
+short_title: "ICMTC 2024 Finals"
 description: WEB WRITEUP FOR ICMTC CTF
 image: 
   path: /assets/img/blog/icmtc.jpg
@@ -7,6 +8,9 @@ date:   2024-07-28 13:49:56 +0300
 kind: ctf
 categories: [Web]
 tags: [ORM Injection, Open Redirect]
+details:
+  event: ICMTC 2024 Finals
+  rank: 4
 ---
 Hi I am Mohammed Ashraf AKA logan0x
 and this is my Writeup for ICMTC FINALS 2024

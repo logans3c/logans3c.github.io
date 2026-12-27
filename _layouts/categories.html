@@ -1,7 +1,10 @@
 ---
 layout: page
+scripts:
+  - /assets/js/graph.js
 ---
 {%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+<p class="page__lede">Every post kind, category and tag on the blog. The graph at the end of the page shows how the posts connect to them.</p>
 <h2>Post kinds</h2>
 <ul class="topic-list">
   {%- for kind in site.data.kinds %}
@@ -25,3 +28,4 @@ layout: page
   <li><a href="{{ tag[0] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag[0] }} <span class="count">{{ tag[1].size }}</span></a></li>
   {%- endfor %}
 </ul>
+{% include graph.html posts=posts %}

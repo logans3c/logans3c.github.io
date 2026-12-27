@@ -1,0 +1,38 @@
+{%- comment -%}
+  The details box at the top of a post: the facts under details: in its
+  front matter, labeled and in the order of _data/details.yml. Every field is
+  optional; without any, there is no box. Example for a CTF writeup:
+
+  details:
+    event: ASCWG 2025 Qualifiers
+    team: 4ay 5amseena
+    rank: 4
+    teams: 434
+    solved: 5
+    total: 7
+    first_bloods: 2
+{%- endcomment -%}
+{%- assign d = page.details -%}
+{%- if d %}
+<aside class="case" aria-labelledby="details-title">
+  <h2 id="details-title" class="case__title">Details</h2>
+  <dl class="case__facts">
+    {%- for f in site.data.details %}
+    {%- assign v = d[f.key] %}
+    {%- if v == nil or v == "" %}{% continue %}{% endif %}
+    <div class="case__fact{% if f.wide %} case__fact--wide{% endif %}{% if f.key == 'first_bloods' %} case__fact--blood{% endif %}">
+      <dt>{{ f.label }}</dt>
+      <dd>
+        {%- case f.key -%}
+        {%- when "rank" -%}<strong>{{ v | ordinal }}</strong>{% if d.teams %} of {{ d.teams }} teams{% endif %}
+        {%- when "solved" -%}<strong>{{ v }}</strong>{% if d.total %} of {{ d.total }} challenges{% endif %}
+        {%- when "first_bloods" -%}<strong>{{ v }}</strong>
+        {%- when "link" -%}<a href="{{ v }}" rel="noopener">{{ v | remove: "https://" | remove: "http://" | truncate: 48 }}</a>
+        {%- else -%}{{ v }}
+        {%- endcase -%}
+      </dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</aside>
+{%- endif %}

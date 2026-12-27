@@ -1,0 +1,247 @@
+// The graph of posts, categories and tags (assets/js/graph.js).
+
+.graph {
+  position: relative;
+  margin: var(--s-5) 0 var(--s-7);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-coat);
+}
+
+.graph__stage {
+  height: clamp(22rem, 62vh, 40rem);
+  overflow: hidden;
+}
+
+.graph__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.graph__links line {
+  stroke: var(--c-line);
+  stroke-width: 1.4;
+  transition: opacity 160ms ease;
+}
+
+.graph__node {
+  cursor: pointer;
+  touch-action: none;                          // one finger drags a dot instead of scrolling
+  transition: opacity 160ms ease;
+
+  circle {
+    stroke: var(--c-ink);
+    stroke-width: 2;
+  }
+
+  &:focus {
+    outline: none;                             // not reachable by keyboard (tabindex -1); a click must not leave a box
+  }
+
+  text {
+    fill: var(--c-ash);
+    font-size: calc(11px * var(--u, 1));
+    pointer-events: none;
+  }
+}
+
+.graph__node--post text {
+  fill: var(--c-bone);
+  font-size: calc(12px * var(--u, 1));
+  font-weight: 600;
+}
+
+.graph__node--category circle {
+  fill: var(--c-bone);
+}
+
+.graph__node--category text {
+  fill: var(--c-bone);
+  font-size: calc(13px * var(--u, 1));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.graph__node--tag circle {
+  fill: var(--c-steel);
+}
+
+.graph__node.is-current circle {
+  stroke: var(--c-ochre);
+  stroke-width: 3;
+}
+
+.graph--compact .graph__node--tag text {
+  opacity: 0;
+}
+
+.graph--compact.is-lit .graph__node--tag.is-on text {
+  opacity: 1;
+}
+
+// While a dot is lit, everything not connected to it fades.
+.graph.is-lit {
+  .graph__node:not(.is-on),
+  .graph__links line:not(.is-on) {
+    opacity: 0.12;
+  }
+
+  .graph__links line.is-on {
+    stroke: var(--c-ochre);
+  }
+
+  .graph__node.is-on text {
+    fill: var(--c-bone);
+  }
+}
+
+.graph__bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.graph__title {
+  margin: 0;
+  color: var(--c-bone);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.graph__help {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--c-ash);
+  font-size: 0.85rem;
+}
+
+.graph__tools {
+  display: flex;
+  flex: none;
+  gap: var(--s-1);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    color: var(--c-ash);
+    background: var(--c-ink);
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--c-bone);
+    }
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+}
+
+.graph__close,
+.graph--full .graph__open {
+  display: none;
+}
+
+.graph--full .graph__close {
+  display: inline;
+}
+
+// Full screen: the browser's own, or (where there is none) the graph covers
+// the page.
+.graph:fullscreen,
+.graph.is-full {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+
+  .graph__stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.graph.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+:root.graph-open {
+  overflow: hidden;
+}
+
+.graph--full .graph__svg {
+  touch-action: none;
+}
+
+.graph.is-dragging,
+.graph.is-dragging .graph__node {
+  cursor: grabbing;
+}
+
+.graph__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-top: 1px solid var(--c-line);
+  color: var(--c-ash);
+  font-size: 0.85rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+}
+
+.graph__key-category {
+  --dot: var(--c-bone);
+}
+
+.graph__key-tag {
+  --dot: var(--c-steel);
+  transform: scale(0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph__links line,
+  .graph__node {
+    transition: none;
+  }
+}

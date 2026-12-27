@@ -1,7 +1,9 @@
 ---
 layout: page
 ---
-{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign posts = site.posts | where_exp: "p", "p.hidden != true" -%}
+<p class="page__lede">All {{ posts.size }} posts, newest first. To find one by subject, use <a href="{{ '/categories/' | relative_url }}">Topics</a> or the search.</p>
+{%- assign years = posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
 {%- for year in years %}
 <section class="archive-year" aria-labelledby="y{{ year.name }}">
   <h2 id="y{{ year.name }}">{{ year.name }}</h2>

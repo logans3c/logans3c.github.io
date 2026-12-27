@@ -1,20 +1,43 @@
-{%- assign nav = "/|Home,/categories/|Topics,/archives/|Archive,/about/|About" | split: "," -%}
+{%- comment -%}
+  The top bar: brand, the main links, search, and on phones a menu button.
+  The phone menu is a <details> element and the search button is a link to
+  the list of posts, so both work without JavaScript; assets/js/search.js
+  turns the button into a search box.
+{%- endcomment -%}
+{%- assign nav = "/|Home,/archives/|Posts,/categories/|Topics,/about/|About" | split: "," -%}
+{%- capture links -%}
+<ul>
+  {%- for item in nav %}
+  {%- assign parts = item | split: "|" %}
+  {%- assign here = false %}
+  {%- if page.url == parts[0] %}{% assign here = true %}{% endif %}
+  {%- if parts[0] == "/categories/" %}{% if page.layout == "category" or page.layout == "tag" or page.layout == "kind" or page.url == "/tags/" %}{% assign here = true %}{% endif %}{% endif %}
+  {%- if parts[0] == "/archives/" and page.layout == "post" %}{% assign here = true %}{% endif %}
+  <li><a href="{{ parts[0] | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endcapture -%}
 <header class="site-header">
   <div class="site-header__inner">
     <a class="brand" href="{{ '/' | relative_url }}">
       {% include svg/claw-mark.svg %}
       <span class="brand__name">{{ site.title | downcase | escape | replace: "0", '<span class="zero">0</span>' }}</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        {%- for item in nav %}
-        {%- assign parts = item | split: "|" %}
-        {%- assign here = false %}
-        {%- if page.url == parts[0] %}{% assign here = true %}{% endif %}
-        {%- if parts[0] == "/categories/" and page.layout == "category" %}{% assign here = true %}{% endif %}
-        <li><a href="{{ parts[0] | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ parts[1] }}</a></li>
-        {%- endfor %}
-      </ul>
-    </nav>
+    <nav class="site-nav site-nav--wide" aria-label="Main">{{ links }}</nav>
+    <div class="site-header__tools">
+      <a class="search-toggle" href="{{ '/archives/' | relative_url }}" data-search="{{ '/search.json' | relative_url }}" aria-label="Search posts">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="search-toggle__label">Search</span>
+        <kbd class="search-toggle__key" aria-hidden="true">/</kbd>
+      </a>
+      <button class="mode-toggle" type="button" data-mode-toggle hidden aria-label="Switch to light mode">
+        <svg class="mode-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="mode-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <details class="nav-menu">
+        <summary aria-label="Menu"><span class="nav-menu__bars" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+        <nav class="site-nav site-nav--menu" aria-label="Main">{{ links }}</nav>
+      </details>
+    </div>
   </div>
 </header>

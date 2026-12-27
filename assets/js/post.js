@@ -81,3 +81,19 @@ for (const block of document.querySelectorAll(".prose .highlighter-rouge, .prose
     block.append(fold);
   }
 }
+
+// Videos: the play box (made by _plugins/logan.rb) loads YouTube's player
+// only when the reader clicks it, from youtube-nocookie.com. Until then the
+// page asks YouTube for nothing.
+for (const box of document.querySelectorAll(".video[data-video]")) {
+  box.querySelector("a").addEventListener("click", (e) => {
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1`;
+    frame.title = box.querySelector(".video__title").textContent;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    frame.focus();
+  });
+}

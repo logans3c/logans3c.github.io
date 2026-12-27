@@ -80,24 +80,162 @@
   }
 }
 
-// On phones the header wraps onto two rows, so it scrolls away with the page
-// instead of covering the text and the targets of jump links.
-@media (max-width: 40rem) {
-  .site-header {
-    position: static;
+// Search button and the phone menu, on the right.
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.search-toggle,
+.mode-toggle,
+.nav-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 2.5rem;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  color: var(--c-ash);
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--c-bone);
+    border-color: var(--c-steel);
+    background: var(--c-coat);
+  }
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
   }
 }
 
-@media (max-width: 30rem) {
+.search-toggle__key {
+  padding: 0 0.4em;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  color: var(--c-ash);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+// The reading mode button shows the mode it switches to.
+.mode-toggle__moon,
+.mode-toggle.is-light .mode-toggle__sun {
+  display: none;
+}
+
+.mode-toggle.is-light .mode-toggle__moon {
+  display: block;
+}
+
+// Hidden until its script runs (it does nothing without JavaScript), but its
+// space is kept so the header does not shift when it appears.
+.mode-toggle[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+// The phone menu: a <details> whose list drops down under the bar.
+.nav-menu {
+  position: relative;
+  display: none;
+
+  summary {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
   .site-nav {
-    width: 100%;
+    position: absolute;
+    top: calc(100% + var(--s-2));
+    right: 0;
+    min-width: 12rem;
+    padding: var(--s-2);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: var(--c-coat);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
   }
 
   .site-nav ul {
-    justify-content: space-between;
+    flex-direction: column;
+  }
+}
+
+// Three bars that become a cross while the menu is open.
+.nav-menu__bars,
+.nav-menu__bars::before,
+.nav-menu__bars::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentcolor;
+}
+
+.nav-menu__bars {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0;
+    content: "";
   }
 
-  .site-nav a {
-    padding-inline: var(--s-2);
+  &::before {
+    top: -6px;
+  }
+
+  &::after {
+    top: 6px;
+  }
+}
+
+.nav-menu[open] .nav-menu__bars {
+  background: transparent;
+
+  &::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+// On phones the links move into the menu and the search button keeps only
+// its icon, so the bar is one short row.
+@media (max-width: 48rem) {
+  .site-nav--wide,
+  .search-toggle__label,
+  .search-toggle__key {
+    display: none;
+  }
+
+  .nav-menu {
+    display: block;
+  }
+
+  .site-header__inner {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 26rem) {
+  .nav-menu__label {
+    display: none;
   }
 }

@@ -39,7 +39,7 @@ scripts:
   </figure>
   {%- endif %}
 
-  {% include case-file.html %}
+  {% include details.html %}
 
   <div class="post__body">
     {%- if toc.size > 2 %}
@@ -65,12 +65,12 @@ scripts:
       {%- endfor %}
     </ul>
     {%- endif %}
-    <nav class="post-nav" aria-label="More hunts">
+    <nav class="post-nav" aria-label="More posts">
       {%- if page.previous %}
-      <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url | relative_url }}"><span>Older hunt</span>{{ page.previous.title }}</a>
+      <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url | relative_url }}"><span>Older post</span>{{ page.previous.title }}</a>
       {%- endif %}
       {%- if page.next %}
-      <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}"><span>Newer hunt</span>{{ page.next.title }}</a>
+      <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}"><span>Newer post</span>{{ page.next.title }}</a>
       {%- endif %}
     </nav>
   </footer>

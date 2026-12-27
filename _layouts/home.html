@@ -5,14 +5,17 @@ layout: default
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__panel">
     <div class="hero__text">
-      <p class="hero__kicker">{{ site.tagline }}</p>
+      {%- assign hero = site.data.hero %}
+      <p class="hero__kicker">{{ hero.line }}</p>
       <h1 id="hero-title" class="hero__title">{{ site.title | downcase | escape | replace: "0", '<span class="zero">0</span>' }}</h1>
-      <p class="hero__lede">A security research blog: web vulnerabilities, CTF writeups and the exploits behind them.</p>
+      <p class="hero__lede">{{ hero.intro }}</p>
       <ul class="hero__record" aria-label="Highlights">
-        {%- for item in site.data.record.highlights %}
-        <li><strong>{{ item.value }}</strong> <span>{{ item.label }}</span></li>
+        {%- for item in hero.highlights %}
+        <li>{% if item.link %}<a href="{{ item.link | relative_url }}">{% endif %}<strong>{{ item.value }}</strong> <span>{{ item.label }}</span>{% if item.link %}</a>{% endif %}</li>
         {%- endfor %}
-        <li><strong>{{ posts.size }}</strong> <span>hunts written up</span></li>
+        {%- if hero.post_count %}
+        <li><a href="{{ '/archives/' | relative_url }}"><strong>{{ posts.size }}</strong> <span>posts</span></a></li>
+        {%- endif %}
       </ul>
     </div>
     {% include svg/claws-hero.svg %}
@@ -21,12 +24,12 @@ layout: default
 
 {%- assign latest = posts.first %}
 <section class="latest" aria-labelledby="latest-title">
-  <h2 id="latest-title" class="section-label">Latest hunt</h2>
+  <h2 id="latest-title" class="section-label">Latest post</h2>
   {% include post-card.html post=latest size="cover" heading="h3" %}
 </section>
 
 <section class="hunts" aria-labelledby="hunts-title">
-  <h2 id="hunts-title" class="section-label">All hunts</h2>
+  <h2 id="hunts-title" class="section-label">All posts</h2>
   {%- comment -%}
     Comic panel rhythm on a 6 column grid: 4+2, 2+4, 3+3, repeat.
     The last panel stretches to fill its row.

@@ -1,5 +1,7 @@
 ---
 layout: default
+scripts:
+  - /assets/js/graph.js
 ---
 <article class="page">
   <header class="page__header">
@@ -8,4 +10,5 @@ layout: default
     <p class="page__lede">{{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %}</p>
   </header>
   {% include post-list.html posts=page.posts %}
+  {% include graph.html posts=page.posts current=page.title %}
 </article>

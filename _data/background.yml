@@ -1,0 +1,24 @@
+# The page background, behind everything. Pick one of three modes:
+#
+#   mode: solid    a plain color: the page color of the reading mode
+#                  (dark or light), the easiest on the eyes
+#   mode: image    one picture, under a layer of the page color so text stays
+#                  comfortable to read
+#   mode: images   a set of pictures; each visit shows one of them at random
+#                  (it never changes while someone is reading)
+#
+#   image    the picture for mode: image
+#   images   the list of pictures for mode: images
+#   cover    how much the page color covers the picture, from 0 (the picture
+#            at full strength) to 1 (the picture invisible). 0.85 to 0.92
+#            keeps long reading comfortable.
+#
+# Put pictures in assets/img/backgrounds/, as WebP and about 1600 pixels wide
+# (100 to 200 KB each), and use your own pictures or art made for you.
+
+mode: solid
+cover: 0.88
+image: /assets/img/backgrounds/example.webp
+images:
+  - /assets/img/backgrounds/example-1.webp
+  - /assets/img/backgrounds/example-2.webp

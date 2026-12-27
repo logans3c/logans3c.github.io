@@ -1,0 +1,47 @@
+# The facts a post can show in the "Details" box at its top. A post lists
+# them under details: in its front matter; every one is optional and only
+# the ones written are shown, in the order of this list. To add a field,
+# add an entry here (key, label, and wide: true if it needs a full row).
+#
+# Which fields suit which kind of post is explained in docs/WRITING-POSTS.md.
+# Two fields are written in a special way:
+#   rank    a number (4), shown as "4th", and "of 434 teams" when teams is set
+#   solved  a number, shown as "5 of 7 challenges" when total is set, or any
+#           text, such as "5 of 7 web challenges"
+
+- key: event
+  label: Event
+  wide: true
+- key: platform
+  label: Platform
+  wide: true
+- key: lab
+  label: Lab
+  wide: true
+- key: program
+  label: Program
+  wide: true
+- key: team
+  label: Team
+- key: rank
+  label: Rank
+- key: solved
+  label: Solved
+- key: first_bloods
+  label: First bloods
+- key: difficulty
+  label: Difficulty
+- key: severity
+  label: Severity
+- key: bounty
+  label: Bounty
+- key: status
+  label: Status
+- key: cve
+  label: CVE
+- key: affects
+  label: Affects
+  wide: true
+- key: link
+  label: Link
+  wide: true

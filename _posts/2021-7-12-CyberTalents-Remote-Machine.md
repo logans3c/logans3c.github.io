@@ -1,11 +1,15 @@
 ---
 layout: post
 title:  "How to pwn cybertalents remote machine"
+short_title: "CyberTalents: Remote"
 description: Writeup for "remote" Machine
 date:   2021-07-10 13:49:56 +0300
 kind: lab
 categories: [Windows]
 tags: [Remote Code Execution]
+details:
+  platform: CyberTalents
+  lab: Remote
 ---
 ### Hi there! today we well pwn “remote” machine on CyberTalents :  
 ![whois](/media/remot_cybertalents/whois%234.webp)  

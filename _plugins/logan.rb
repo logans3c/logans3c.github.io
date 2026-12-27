@@ -135,9 +135,15 @@ module Logan
     IMG = /<img\b([^>]*?)\s*\/?>/m.freeze
     LONE_IMG = %r{<p>\s*(<img\b[^>]*>)\s*</p>}m.freeze
 
+    # A YouTube embed loads Google's player (and its tracking) on every visit.
+    # It becomes a play box instead: a link to the video that works without
+    # JavaScript, and assets/js/post.js loads the player only after a click.
+    YOUTUBE = %r{<iframe\b([^>]*?)\bsrc="https://www\.youtube(?:-nocookie)?\.com/embed/([\w-]+)[^"]*"([^>]*)>\s*</iframe>}m.freeze
+
     module_function
 
     def apply(html, site)
+      html = html.gsub(YOUTUBE) { video(Regexp.last_match(2), "#{Regexp.last_match(1)} #{Regexp.last_match(3)}") }
       html = html.gsub(IMG) { image(Regexp.last_match(1), site) }
       html = html.gsub(LONE_IMG) { figure(Regexp.last_match(1)) }
       # Wide code can scroll sideways, so keyboard users must be able to focus it.
@@ -157,6 +163,13 @@ module Logan
       return %(<figure class="shot">#{img}</figure>) unless caption
 
       %(<figure class="shot">#{img}<figcaption aria-hidden="true">#{alt}</figcaption></figure>)
+    end
+
+    def video(id, attrs)
+      title = attrs[/\btitle="([^"]*)"/, 1] || "Video"
+      %(<figure class="video" data-video="#{id}"><a class="video__link" href="https://www.youtube.com/watch?v=#{id}">) +
+        %(<span class="video__play" aria-hidden="true"></span><span class="video__title">#{title}</span>) +
+        %(<span class="video__note">Plays from YouTube</span></a></figure>)
     end
 
     def image(attrs, site)

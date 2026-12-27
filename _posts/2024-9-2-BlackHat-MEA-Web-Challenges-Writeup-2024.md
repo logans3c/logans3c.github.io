@@ -1,5 +1,6 @@
 ---
 title:  "BLACK HAT MEA CTF QUALS 2024 WEB CHALLENGES WRITEUP"
+short_title: "Black Hat MEA 2024 Quals"
 description: WEB WRITEUP FOR BLACK HAT QUALS 2024
 image: 
   path: /assets/img/blog/blackhat/wolv_black_hat.jpg
@@ -7,6 +8,8 @@ date:   2024-09-4 13:49:56 +0300
 kind: ctf
 categories: [Web]
 tags: [SQL Injection, Prototype Pollution, Arbitrary File Read]
+details:
+  event: Black Hat MEA CTF 2024 Qualifications
 ---
 Hi I am Mohammed Ashraf AKA logan0x
 and this is my Writeup for BlackHat Mea Web Challenges

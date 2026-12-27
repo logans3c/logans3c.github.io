@@ -37,6 +37,38 @@ themes:
       attribute: "#E6C27A"
       inserted: "#9FCF8F"
       deleted: "#EE8C84"
+  comic-paper:
+    label: Comic Paper
+    scheme: light
+    color:
+      ink: "#F3EBDC"        # page background: warm paper
+      coat: "#FBF6EC"       # panels and code blocks
+      coat-raised: "#E9DECA" # raised panels, hover
+      line: "#C2B49C"       # hairlines and borders
+      bone: "#1F1A16"       # body text
+      ash: "#5B5249"        # secondary text
+      steel: "#535A60"      # metadata, claw marks
+      ochre: "#8F4F0B"      # main accent, links
+      peach: "#7A3E0C"      # hover, focus, highlights
+      blue: "#2D5A80"       # secondary accent, used rarely
+      blood: "#A8332A"      # first bloods, warnings
+      green: "#3A6F2F"      # the research kind in the topics graph
+      yellow: "#E2A82F"     # worn yellow of the hero panel
+      yellow-shade: "#B98320" # darker yellow for dots and edges
+      on-yellow: "#120E0A"  # ink printed on yellow
+      on-yellow-soft: "#3B2A0E" # softer ink on yellow
+    code:
+      text: "#2A241F"
+      comment: "#6A6055"
+      keyword: "#97480C"
+      string: "#45631A"
+      number: "#93450F"
+      function: "#22568A"
+      name: "#673C86"
+      tag: "#A0322A"
+      attribute: "#755508"
+      inserted: "#2D6629"
+      deleted: "#A0322A"
 
 # Text pairs that must stay readable: [text color, background color, minimum ratio].
 # 4.5 is the WCAG minimum for normal text, 3 is the minimum for large text and icons.

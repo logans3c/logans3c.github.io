@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="{{ site.data.tokens.themes['ink-night'].color.ink }}">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="{{ site.data.tokens.themes['ink-night'].color.ink }}" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="{{ site.data.tokens.themes['comic-paper'].color.ink }}" media="(prefers-color-scheme: light)">
+  {%- comment %} Before the page is painted: the reader's chosen reading mode (assets/js/look.js saves it). {% endcomment %}
+  <script>try{var m=localStorage.getItem("mode");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch(e){}</script>
   {%- if page.noindex %}
   <meta name="robots" content="noindex">
   {%- endif %}
@@ -17,12 +20,17 @@
   <link rel="apple-touch-icon" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}">
   <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}">
 </head>
-<body class="layout-{{ page.layout | default: 'default' }}">
+{%- assign bg = site.data.background %}
+{%- assign bg_image = nil %}
+{%- if bg.mode == "image" %}{% assign bg_image = bg.image %}{% elsif bg.mode == "images" %}{% assign bg_image = bg.images.first %}{% endif %}
+<body class="layout-{{ page.layout | default: 'default' }}{% if bg_image %} has-bg{% endif %}"{% if bg_image %} style="--bg: url('{{ bg_image | relative_url }}'); --bg-cover: {{ bg.cover | default: 0.88 }}"{% if bg.mode == "images" %} data-backgrounds="{% for i in bg.images %}{{ i | relative_url }}{% unless forloop.last %} {% endunless %}{% endfor %}"{% endif %}{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
   <main id="main" tabindex="-1">
     {{ content }}
   </main>
+  <script type="module" src="{{ '/assets/js/search.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/look.js' | relative_url }}"></script>
   {%- for script in layout.scripts %}
   <script type="module" src="{{ script | relative_url }}"></script>
   {%- endfor %}

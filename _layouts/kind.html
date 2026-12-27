@@ -1,5 +1,7 @@
 ---
 layout: default
+scripts:
+  - /assets/js/graph.js
 ---
 {%- comment -%} The posts of one kind (made by _plugins/logan.rb from _data/kinds.yml). {%- endcomment -%}
 {%- assign posts = site.posts | where: "kind", page.kind | where_exp: "p", "p.hidden != true" -%}
@@ -10,4 +12,5 @@ layout: default
     <p class="page__lede">{{ page.description }} {{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}.</p>
   </header>
   {% include post-list.html posts=posts %}
+  {% include graph.html posts=posts %}
 </article>

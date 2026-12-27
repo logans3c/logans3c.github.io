@@ -1,11 +1,11 @@
 ---
 layout: page
-title: Lost the scent
+title: Page not found
 permalink: /404.html
 sitemap: false
 ---
-<p>This trail goes cold. The page you were looking for does not exist, or it moved.</p>
-<p><a href="{{ '/' | relative_url }}">Back to the latest hunts</a></p>
-<h2>Recent hunts</h2>
-{% assign recent = site.posts | slice: 0, 5 %}
+<p>This page does not exist, or it moved. Try the search at the top, or one of the recent posts below.</p>
+<p><a href="{{ '/' | relative_url }}">Back to the home page</a></p>
+<h2>Recent posts</h2>
+{% assign recent = site.posts | where_exp: "p", "p.hidden != true" | slice: 0, 5 %}
 {% include post-list.html posts=recent %}

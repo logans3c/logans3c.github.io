@@ -25,8 +25,8 @@
     {%- endif %}
     <p class="card__meta">
       <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
-      {%- if p.case.rank %}
-      <span class="card__rank">Rank {{ p.case.rank | ordinal }}{% if p.case.teams %} of {{ p.case.teams }} teams{% endif %}</span>
+      {%- if p.details.rank %}
+      <span class="card__rank">Rank {{ p.details.rank | ordinal }}{% if p.details.teams %} of {{ p.details.teams }} teams{% endif %}</span>
       {%- endif %}
     </p>
   </div>

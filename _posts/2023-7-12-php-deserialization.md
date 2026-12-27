@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Detailed Writeup about deserialization"
+short_title: "PHP deserialization lab"
 description: Developing a custom gadget chain for PHP deserialization ,Portswigger lab
 image: 
   path: /assets/img/blog/dese.jpg
@@ -8,6 +9,9 @@ date:   2023-07-20 13:49:56 +0300
 kind: lab
 categories: [Web]
 tags: [Insecure Deserialization, PHP]
+details:
+  platform: PortSwigger Web Security Academy
+  lab: Developing a custom gadget chain for PHP deserialization
 ---
 If We check the source of the web pages we will find that there is a single line of code in all of them:
 
