@@ -1,11 +1,16 @@
 name: "Quality checks"
 
-# Runs on every push and pull request, on every branch. It never deploys; the
-# "Build and Deploy" workflow publishes main. A red check here means something
-# got slower, less readable or broken.
+# Runs on every push and pull request, on every branch except main (the owner
+# chose to skip the checks on main). It never deploys; the "Build and Deploy"
+# workflow publishes main. A red check here means something got slower, less
+# readable or broken.
 on:
   push:
+    branches-ignore:
+      - main
   pull_request:
+    branches-ignore:
+      - main
   workflow_dispatch:
 
 permissions:
